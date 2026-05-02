@@ -1,0 +1,17 @@
+{
+  "Title": "gates",
+  "Type": "addon",
+  "Org": "katka",
+  "Ident": "gates",
+  "Schema": 1,
+  "IncludeSourceFiles": false,
+  "Resources": null,
+  "PackageReferences": [],
+  "EditorReferences": null,
+  "Mounts": null,
+  "IsStandaloneOnly": false,
+  "Metadata": {
+    "StartupScene": "scenes/testing_scene.scene",
+    "ParentPackage": "facepunch.sandbox"
+  }
+}
