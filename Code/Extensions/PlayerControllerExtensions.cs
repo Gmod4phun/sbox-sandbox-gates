@@ -4,16 +4,16 @@ public static class PlayerControllerExtensions
 {
 	public static void ActivateTeleportScreenOverlay(this PlayerController player, float duration)
 	{
-		var cam = player.GetCamera();
-		if (cam.IsValid() && cam.Components.TryGet<TeleportScreenoverlay>(out var overlay))
-		{
-			overlay.ActivateFor(duration);
-		}
+		var hudObj = player.Scene.GetAllObjects(true).FirstOrDefault(x => x.Name == "Hud");
+		if (!hudObj.IsValid())
+			return;
+
+		var overlay = hudObj.Components.GetOrCreate<TeleportScreenoverlay>();
+		overlay.ActivateFor(duration);
 	}
 
 	public static CameraComponent GetCamera(this PlayerController player)
 	{
-		// return player.Components.Get<CameraComponent>(FindMode.InDescendants);
 		return Game.ActiveScene.Camera;
 	}
 

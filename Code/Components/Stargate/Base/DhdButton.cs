@@ -101,6 +101,52 @@ namespace Sandbox.Components.Stargate
 			}
 		}
 
+		public IPressable.Tooltip? GetTooltip(IPressable.Event e)
+		{
+			// if ( Action == "DIAL" )
+			// 	return new Tooltip( "Open gate list", "Use this button to open the gate list and select a destination." );
+
+			if (!DHD.IsValid())
+			{
+				return null;
+			}
+
+			if (On && (Action != "DIAL"))
+			{
+				return null;
+			}
+
+			var dialTitle = DHD.DialIsLock
+				? On
+					? DHD.Gate.Inbound
+						? ""
+						: "Close the gate"
+					: "Enter Point of Origin and Dial the gate"
+				: "Dial the gate";
+
+			var title = Action switch
+			{
+				"FAST" => "Fast dial the selected address",
+				"SLOW" => "Slow dial the selected address",
+				"INSTANT" => "Instant dial the selected address",
+				"IRIS" => "Toggle the Iris",
+				"DIAL" => dialTitle,
+				_ => $"Enter symbol"
+			};
+
+			var desc = Action switch
+			{
+				"FAST" => "",
+				"SLOW" => "",
+				"INSTANT" => "",
+				"IRIS" => "",
+				"DIAL" => "Hold to open the gate list and select a destination.",
+				_ => $"Enters the {Action} symbol into the dialer."
+			};
+
+			return new IPressable.Tooltip(title, "", desc);
+		}
+
 		/*
 		public void DrawSymbol()
 		{

@@ -555,6 +555,28 @@ namespace Sandbox.Components.Stargate
 				teleportable.PostGateTeleport(Gate, Gate.OtherGate);
 			}
 
+			if (ent.Components.TryGet<PlayerController>(out var ply))
+			{
+				// teleportable.PostGateTeleport(Gate, Gate.OtherGate);
+
+				var from = Gate;
+				var to = Gate.OtherGate;
+
+				ply.ActivateTeleportScreenOverlay(0.05f);
+
+				var DeltaAngleEH = to.WorldRotation.Angles() - from.WorldRotation.Angles();
+
+				ply.EyeAngles += new Angles(0, DeltaAngleEH.yaw + 180, 0);
+				var otherLocal2 = Scene.Transform.World.ToLocal(to.Transform.World);
+				var localVelNormPlayer = from.Transform.World.NormalToLocal(ply.Velocity.Normal);
+				var otherVelNormPlayer = otherLocal2.NormalToWorld(
+					localVelNormPlayer.WithX(-localVelNormPlayer.x).WithY(-localVelNormPlayer.y)
+				);
+
+				var newPlayerVel = otherVelNormPlayer * ply.Velocity.Length;
+				ply.WishVelocity = newPlayerVel; // TODO: somehow set velocity without wish velocity
+			}
+
 			// after any successful teleport, start autoclose timer if gate should autoclose
 			if (Gate.AutoClose)
 			{
@@ -597,12 +619,19 @@ namespace Sandbox.Components.Stargate
 			if (ent.Components.TryGet<PlayerController>(out var ply))
 			{
 				// ply.OnDeath(false);
-				ply.DestroyGameObject();
+				// ply.DestroyGameObject();
+				ConsoleSystem.Run("kill");
+
+				// var p = Player
+
+				// BaseChair
 			}
 			else
 			{
 				ent.Destroy();
 			}
+
+			// if (ent.Components.TryGet<>(out var ply1))
 
 			PlayTeleportSound();
 		}

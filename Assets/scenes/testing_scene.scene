@@ -193,7 +193,15 @@
               "IdValue": "7ebf99a8-2765-4703-8ec4-f7bd34a3091e"
             },
             "Property": "Position",
-            "Value": "-110.916016,1.77746582,1.80602074E-05"
+            "Value": "523.223022,399.596985,1.52587891E-05"
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "7ebf99a8-2765-4703-8ec4-f7bd34a3091e"
+            },
+            "Property": "Rotation",
+            "Value": "0,0,1,1.94707184E-07"
           },
           {
             "Target": {
@@ -407,7 +415,15 @@
               "IdValue": "82e4abb1-e86e-4ca6-97c0-f27121cc08b4"
             },
             "Property": "Position",
-            "Value": "-305.49469,-9.33203125,140.000031"
+            "Value": "717.801697,410.70636,140.000031"
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "82e4abb1-e86e-4ca6-97c0-f27121cc08b4"
+            },
+            "Property": "Rotation",
+            "Value": "0,0,1,1.94707184E-07"
           },
           {
             "Target": {
@@ -533,7 +549,15 @@
               "IdValue": "82e4abb1-e86e-4ca6-97c0-f27121cc08b4"
             },
             "Property": "Position",
-            "Value": "-181.666077,785.848877,140.000031"
+            "Value": "593.972778,-384.474457,140.000031"
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "82e4abb1-e86e-4ca6-97c0-f27121cc08b4"
+            },
+            "Property": "Rotation",
+            "Value": "0,0,1,1.94707184E-07"
           },
           {
             "Target": {
@@ -658,18 +682,18 @@
       "CustomBounds": false
     },
     "GameObjectSystems": {
-      "Sandbox.Clutter.ClutterGridSystem": {
-        "Storage": {
-          "$blob": "7ce867c0-037c-4568-a9e7-fbdf7f9196c8"
-        }
+      "Sandbox.MovieMaker.MovieRecorderSystem": {
+        "DisableClientRecording": false
       },
       "Sandbox.SelectionSetsSystem": {
         "Data": {
           "SelectionSets": []
         }
       },
-      "Sandbox.MovieMaker.MovieRecorderSystem": {
-        "DisableClientRecording": false
+      "Sandbox.Clutter.ClutterGridSystem": {
+        "Storage": {
+          "$blob": "7ce867c0-037c-4568-a9e7-fbdf7f9196c8"
+        }
       }
     }
   },
