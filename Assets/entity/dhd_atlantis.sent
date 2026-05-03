@@ -1,0 +1,9 @@
+{
+  "Prefab": "prefabs/dhdatlantis.prefab",
+  "Title": "DHD (Atlantis)",
+  "Description": "A million years old intergalactic telephone.",
+  "Category": "Stargate",
+  "IncludeCode": true,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,15 @@
+// THIS FILE IS AUTO-GENERATED
+
+Layer0
+{
+	shader "shaders/eventhorizon_establish.shader"
+
+	//---- Rendering ----
+	F_RENDER_BACKFACES 1
+
+	TextureColor "models/sbox_stargate/event_horizon/src/tex/event_horizon_anim.tga"
+	TextureTranslucency "models/sbox_stargate/event_horizon/src/tex/event_horizon_anim_trans.tga"
+
+	//---- Fog ----
+	g_bFogEnabled "1"
+}

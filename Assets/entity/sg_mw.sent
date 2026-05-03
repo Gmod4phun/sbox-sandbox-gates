@@ -1,0 +1,9 @@
+{
+  "Prefab": "prefabs/stargatemilkyway.prefab",
+  "Title": "Stargate (Milky Way)",
+  "Description": "Transfer matter using wormholes!",
+  "Category": "Stargate",
+  "IncludeCode": true,
+  "__references": [],
+  "__version": 0
+}

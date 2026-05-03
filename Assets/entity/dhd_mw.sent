@@ -1,0 +1,9 @@
+{
+  "Prefab": "prefabs/dhdmilkyway.prefab",
+  "Title": "DHD (Milky Way)",
+  "Description": "A million years old intergalactic telephone.",
+  "Category": "Stargate",
+  "IncludeCode": true,
+  "__references": [],
+  "__version": 0
+}
