@@ -284,6 +284,12 @@ namespace Sandbox.Components.Stargate
 
 				var gate = go.Components.Get<Stargate>();
 				gate.GateAddress = Stargate.GenerateGateAddress(gate.GateGroup);
+
+				var rb = gate.Components.Create<Rigidbody>();
+				rb.MotionEnabled = false;
+
+				gate.Tags.Add("removable");
+
 				return gate;
 			}
 			catch
@@ -355,6 +361,11 @@ namespace Sandbox.Components.Stargate
 				go.BreakFromPrefab();
 
 				var dhd = go.Components.Get<Dhd>();
+				var rb = dhd.Components.Create<Rigidbody>();
+				rb.MotionEnabled = false;
+
+				dhd.Tags.Add("removable");
+
 				return dhd;
 			}
 			catch

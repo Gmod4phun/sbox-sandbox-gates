@@ -1,0 +1,132 @@
+@using Sandbox;
+@using Sandbox.UI;
+@using Sandbox.Components.Stargate;
+@inherits PanelComponent
+
+<style>
+    .background {
+        height: 100%;
+        width: 100%;
+        background-color: rgba(63, 63, 63, 0.5);
+        backdrop-filter: blur(4px);
+        border-radius: 2%;
+        pointer-events: all;
+    }
+
+    .list {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .list-item {
+        padding: 6px;
+        justify-content: center;
+        pointer-events: all;
+        width: auto;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 4px solid #00d5ff25;
+        }
+    }
+
+    .text {
+        font-size: 24px;
+        font-weight: bold;
+        color: #ffffff;
+        text-shadow: 2px 2px 2px black;
+    }
+
+    .text_close {
+        color: #ff0000;
+    }
+</style>
+
+<root>
+    <div class="background">
+        <div class="list">
+
+            @foreach (var entry in Entries)
+            {
+                <div class="list-item" onclick="@(() => ClickedItem(entry))">
+                    <div class="text">@entry.Name</div>
+                </div>
+            }
+
+            <div style="height: 20px;"></div>
+
+            <div class="list-item" onclick="@(() => Close())">
+                <div class="text text_close">Close selector</div>
+            </div>
+            
+        </div>
+    </div>
+</root>
+
+@code {
+
+    enum SpawnableType
+    {
+        Dhd,
+        Gate
+    }
+
+    struct Entry
+    {
+        public SpawnableType SpawnableType { get; }
+        public string Name { get; }
+        public string PrefabPath { get; }
+
+
+        public Entry(SpawnableType spawnableType, string name, string prefabPath)
+        {
+            SpawnableType = spawnableType;
+            Name = name;
+            PrefabPath = prefabPath;
+        }
+    }
+
+    List<Entry> Entries = new()
+    {
+        new Entry(SpawnableType.Dhd, "DHD (Milky Way)", "prefabs/dhdmilkyway.prefab"),
+        new Entry(SpawnableType.Dhd, "DHD (Pegasus)", "prefabs/dhdpegasus.prefab"),
+        new Entry(SpawnableType.Dhd, "DHD (Atlantis)", "prefabs/dhdatlantis.prefab"),
+        new Entry(SpawnableType.Gate, "Stargate (Milky Way)", "prefabs/stargatemilkyway.prefab"),
+        new Entry(SpawnableType.Gate, "Stargate (Pegasus)", "prefabs/stargatepegasus.prefab"),
+        new Entry(SpawnableType.Gate, "Stargate (Universe)", "prefabs/stargateuniverse.prefab"),
+    };
+
+    public Vector3 SpawnPosition { get; set; }
+    public Rotation SpawnRotation { get; set; }
+
+    void ClickedItem(Entry entry)
+    {
+        var pos = SpawnPosition;
+        var rot = SpawnRotation;
+
+        switch (entry.SpawnableType)
+        {
+            case SpawnableType.Dhd:
+                StargateSceneUtils.SpawnDhdPrefab(pos, rot, entry.PrefabPath);
+                break;
+            case SpawnableType.Gate:
+                StargateSceneUtils.SpawnGatePrefab(pos, rot, entry.PrefabPath);
+                break;
+        }
+
+        Close();
+    }
+
+    void Close()
+    {
+        Destroy();
+    }
+
+}
