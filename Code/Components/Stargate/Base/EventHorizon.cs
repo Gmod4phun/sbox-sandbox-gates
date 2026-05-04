@@ -575,6 +575,7 @@ namespace Sandbox.Components.Stargate
 
 				var newPlayerVel = otherVelNormPlayer * ply.Velocity.Length;
 				ply.WishVelocity = newPlayerVel; // TODO: somehow set velocity without wish velocity
+				ply.WorldRotation = Rotation.Identity; // reset player rotation to prevent weird physics interactions with rotated colliders
 			}
 
 			// after any successful teleport, start autoclose timer if gate should autoclose
