@@ -43,7 +43,7 @@ namespace Sandbox.Components.Stargate
 				return;
 			}
 
-			OnLongPress();
+			OnLongPress(e.Source.GameObject);
 			lastPressed = 0;
 		}
 
@@ -60,10 +60,13 @@ namespace Sandbox.Components.Stargate
 			DHD.TriggerAction(Action, user);
 		}
 
-		void OnLongPress()
+		void OnLongPress(GameObject user)
 		{
 			if (Action == "DIAL")
 			{
+				var player = user.Components.Get<PlayerController>();
+				player?.EnsureWorldInput();
+
 				ToggleGateListPanel();
 			}
 		}
@@ -144,7 +147,7 @@ namespace Sandbox.Components.Stargate
 				_ => $"Enters the {Action} symbol into the dialer."
 			};
 
-			return new IPressable.Tooltip(title, "", desc);
+			return new IPressable.Tooltip(title, "call", desc);
 		}
 
 		/*

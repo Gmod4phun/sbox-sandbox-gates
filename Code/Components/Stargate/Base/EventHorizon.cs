@@ -1162,6 +1162,7 @@ namespace Sandbox.Components.Stargate
 			);
 			_frontTrigger.EventHorizon = this;
 			_frontTrigger.IsTrigger = true;
+			_frontTrigger.Static = true;
 			_frontTrigger.Tags.Add("ehtrigger");
 
 			// _backTrigger = new(this) { Position = Position - Rotation.Forward * 2, Rotation = Rotation.RotateAroundAxis( Vector3.Up, 180 ), Parent = Gate };
@@ -1176,6 +1177,7 @@ namespace Sandbox.Components.Stargate
 			);
 			_backTrigger.EventHorizon = this;
 			_backTrigger.IsTrigger = true;
+			_backTrigger.Static = true;
 			_backTrigger.Tags.Add("ehtrigger");
 
 			// _colliderFloor = new() { Position = Gate.Position, Rotation = Gate.Rotation, Parent = Gate };

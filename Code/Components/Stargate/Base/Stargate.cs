@@ -464,6 +464,7 @@ namespace Sandbox.Components.Stargate
 			EventHorizon.EventHorizonTrigger.EventHorizon = EventHorizon;
 			EventHorizon.EventHorizonTrigger.IsTrigger = true;
 			EventHorizon.EventHorizonTrigger.IsMainTrigger = true;
+			EventHorizon.EventHorizonTrigger.Static = true;
 
 			EventHorizon.CreateTriggers();
 

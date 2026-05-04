@@ -105,7 +105,7 @@ namespace Sandbox.Components.Stargate
 		protected override void OnUpdate()
 		{
 			base.OnUpdate();
-			DrawSymbols();
+			// DrawSymbols();
 			OutlineBreath();
 		}
 

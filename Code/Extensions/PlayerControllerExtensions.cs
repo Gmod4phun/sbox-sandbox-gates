@@ -22,4 +22,9 @@ public static class PlayerControllerExtensions
 		var worldInput = player.Components.Get<WorldInput>(FindMode.InDescendants);
 		return worldInput?.Hovered.IsValid() ?? false;
 	}
+
+	public static void EnsureWorldInput(this PlayerController player)
+	{
+		GetCamera(player).Components.GetOrCreate<WorldInput>();
+	}
 }
