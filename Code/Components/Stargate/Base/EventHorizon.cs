@@ -890,6 +890,8 @@ namespace Sandbox.Components.Stargate
 		// [GameEvent.Tick.Server]
 		public void EventHorizonTick()
 		{
+			UpdateTriggerPositions();
+
 			if (Gate.IsValid() && WorldScale != Gate.WorldScale)
 				WorldScale = Gate.WorldScale; // always keep the same scale as gate
 
@@ -1002,20 +1004,20 @@ namespace Sandbox.Components.Stargate
 			if (_frontTrigger.IsValid())
 			{
 				_frontTrigger.PreDestroyCleanup();
-				_frontTrigger?.Destroy();
+				_frontTrigger?.DestroyGameObject();
 			}
 
 			if (_backTrigger.IsValid())
 			{
 				_backTrigger.PreDestroyCleanup();
-				_backTrigger?.Destroy();
+				_backTrigger?.DestroyGameObject();
 			}
 
 			if (_colliderFloor.IsValid())
-				_colliderFloor?.Destroy();
+				_colliderFloor?.DestroyGameObject();
 
 			if (_kawooshTrigger.IsValid())
-				_kawooshTrigger?.Destroy();
+				_kawooshTrigger?.DestroyGameObject();
 			// _frontLight?.Destroy();
 			// _backLight?.Destroy();
 		}
@@ -1154,7 +1156,8 @@ namespace Sandbox.Components.Stargate
 			var trigger_object = new GameObject();
 			trigger_object.WorldPosition = WorldPosition + WorldRotation.Forward * 2;
 			trigger_object.WorldRotation = WorldRotation;
-			trigger_object.SetParent(GameObject);
+			// trigger_object.SetParent(GameObject);
+			trigger_object.Name = "EH Front Trigger";
 
 			_frontTrigger = trigger_object.Components.Create<EventHorizonTrigger>();
 			_frontTrigger.Model = Model.Load(
@@ -1169,7 +1172,8 @@ namespace Sandbox.Components.Stargate
 			trigger_object = new GameObject();
 			trigger_object.WorldPosition = WorldPosition - WorldRotation.Forward * 2;
 			trigger_object.WorldRotation = WorldRotation.RotateAroundAxis(Vector3.Up, 180);
-			trigger_object.SetParent(GameObject);
+			// trigger_object.SetParent(GameObject);
+			trigger_object.Name = "EH Back Trigger";
 
 			_backTrigger = trigger_object.Components.Create<EventHorizonTrigger>();
 			_backTrigger.Model = Model.Load(
@@ -1181,6 +1185,21 @@ namespace Sandbox.Components.Stargate
 			_backTrigger.Tags.Add("ehtrigger");
 
 			// _colliderFloor = new() { Position = Gate.Position, Rotation = Gate.Rotation, Parent = Gate };
+		}
+
+		public void UpdateTriggerPositions()
+		{
+			if (_frontTrigger.IsValid())
+			{
+				_frontTrigger.WorldPosition = WorldPosition + WorldRotation.Forward * 2;
+				_frontTrigger.WorldRotation = WorldRotation;
+			}
+
+			if (_backTrigger.IsValid())
+			{
+				_backTrigger.WorldPosition = WorldPosition - WorldRotation.Forward * 2;
+				_backTrigger.WorldRotation = WorldRotation.RotateAroundAxis(Vector3.Up, 180);
+			}
 		}
 
 		/*
