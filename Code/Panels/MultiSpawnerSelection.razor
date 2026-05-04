@@ -117,7 +117,8 @@
                 StargateSceneUtils.SpawnDhdPrefab(pos, rot, entry.PrefabPath);
                 break;
             case SpawnableType.Gate:
-                StargateSceneUtils.SpawnGatePrefab(pos, rot, entry.PrefabPath);
+                var gate = StargateSceneUtils.SpawnGatePrefab(pos, rot, entry.PrefabPath);
+                gate.AutoClose = true;
                 break;
         }
 
