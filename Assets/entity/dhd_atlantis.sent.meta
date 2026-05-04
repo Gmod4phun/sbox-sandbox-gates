@@ -1,0 +1,21 @@
+{
+  "publish": {
+    "Enabled": false,
+    "ProjectConfig": {
+      "Title": "DHD (Atlantis)",
+      "Type": "sent",
+      "Org": "katka",
+      "Ident": "sent_dhdatlantis",
+      "Schema": 0,
+      "IncludeSourceFiles": false,
+      "Resources": null,
+      "PackageReferences": null,
+      "EditorReferences": null,
+      "Mounts": null,
+      "IsStandaloneOnly": false,
+      "Metadata": {
+        "SingleAssetSource": "entity/dhd_atlantis.sent"
+      }
+    }
+  }
+}

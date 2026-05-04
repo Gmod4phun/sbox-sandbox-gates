@@ -4,6 +4,7 @@
   "Description": "A million years old intergalactic telephone.",
   "Category": "Stargate",
   "IncludeCode": true,
+  "Developer": false,
   "__references": [],
   "__version": 0
 }
