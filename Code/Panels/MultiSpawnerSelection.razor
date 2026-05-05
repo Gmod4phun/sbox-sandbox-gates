@@ -95,12 +95,12 @@
 
     List<Entry> Entries = new()
     {
-        new Entry(SpawnableType.Dhd, "DHD (Milky Way)", "prefabs/dhdmilkyway.prefab"),
-        new Entry(SpawnableType.Dhd, "DHD (Pegasus)", "prefabs/dhdpegasus.prefab"),
-        new Entry(SpawnableType.Dhd, "DHD (Atlantis)", "prefabs/dhdatlantis.prefab"),
         new Entry(SpawnableType.Gate, "Stargate (Milky Way)", "prefabs/stargatemilkyway.prefab"),
         new Entry(SpawnableType.Gate, "Stargate (Pegasus)", "prefabs/stargatepegasus.prefab"),
         new Entry(SpawnableType.Gate, "Stargate (Universe)", "prefabs/stargateuniverse.prefab"),
+        new Entry(SpawnableType.Dhd, "DHD (Milky Way)", "prefabs/dhdmilkyway.prefab"),
+        new Entry(SpawnableType.Dhd, "DHD (Pegasus)", "prefabs/dhdpegasus.prefab"),
+        new Entry(SpawnableType.Dhd, "DHD (Atlantis City)", "prefabs/dhdatlantis.prefab"),
     };
 
     public Vector3 SpawnPosition { get; set; }
@@ -119,6 +119,9 @@
             case SpawnableType.Gate:
                 var gate = StargateSceneUtils.SpawnGatePrefab(pos, rot, entry.PrefabPath);
                 gate.AutoClose = true;
+
+                var isPegasusGate = entry.PrefabPath.Contains("pegasus");
+                Stargate.AddIris(gate, irisType: isPegasusGate ? StargateIris.IrisType.Atlantis : StargateIris.IrisType.Standard);
                 break;
         }
 
