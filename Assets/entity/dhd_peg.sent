@@ -1,9 +1,0 @@
-{
-  "Prefab": "prefabs/dhdpegasus.prefab",
-  "Title": "DHD (Pegasus)",
-  "Description": "A million years old intergalactic telephone.",
-  "Category": "Stargate",
-  "IncludeCode": true,
-  "__references": [],
-  "__version": 0
-}

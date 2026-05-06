@@ -1,11 +1,11 @@
 {
   "publish": {
-    "Enabled": false,
+    "Enabled": true,
     "ProjectConfig": {
-      "Title": "Stargate (Pegasus)",
+      "Title": "Stargate Multi-Spawner",
       "Type": "sent",
       "Org": "katka",
-      "Ident": "sent_sgpeg",
+      "Ident": "sent_sgmultispawner",
       "Schema": 0,
       "IncludeSourceFiles": false,
       "Resources": null,
@@ -14,7 +14,7 @@
       "Mounts": null,
       "IsStandaloneOnly": false,
       "Metadata": {
-        "SingleAssetSource": "entity/sg_peg.sent"
+        "SingleAssetSource": "entity/sg_multispawner.sent"
       }
     }
   }

@@ -26,6 +26,22 @@
         "OnComponentFixedUpdate": null,
         "OnComponentStart": null,
         "OnComponentUpdate": null
+      },
+      {
+        "__type": "AssetReferenceHolder",
+        "__guid": "135077a2-cd4f-4a56-9f9a-2049faada9d0",
+        "__enabled": true,
+        "Flags": 0,
+        "FontName": null,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Prefabs": [
+          "prefabs/every_sg_asset.prefab"
+        ]
       }
     ],
     "Children": [],

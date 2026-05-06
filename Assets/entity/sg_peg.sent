@@ -1,9 +1,0 @@
-{
-  "Prefab": "prefabs/stargatepegasus.prefab",
-  "Title": "Stargate (Pegasus)",
-  "Description": "Transfer matter using wormholes!",
-  "Category": "Stargate",
-  "IncludeCode": true,
-  "__references": [],
-  "__version": 0
-}

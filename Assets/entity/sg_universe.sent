@@ -1,9 +1,0 @@
-{
-  "Prefab": "prefabs/stargateuniverse.prefab",
-  "Title": "Stargate (Universe)",
-  "Description": "Transfer matter using wormholes!",
-  "Category": "Stargate",
-  "IncludeCode": true,
-  "__references": [],
-  "__version": 0
-}
