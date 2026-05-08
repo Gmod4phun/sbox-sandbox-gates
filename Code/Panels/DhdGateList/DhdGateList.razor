@@ -75,7 +75,16 @@
                     Press USE key to select a gate
                 </div>
 
-                @foreach (var gate in GetAvailableGates())
+                var gates = GetAvailableGates();
+
+                if (gates.Count == 0)
+                {
+                    <div class="instructions">
+                        No gates found
+                    </div>
+                }
+
+                @foreach (var gate in gates)
                 {
                     var otherAddress = Stargate.GetOtherGateAddressForMenu(DHD.Gate, gate);
 
