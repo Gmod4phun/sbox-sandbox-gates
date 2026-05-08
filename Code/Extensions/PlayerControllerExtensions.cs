@@ -27,4 +27,33 @@ public static class PlayerControllerExtensions
 	{
 		GetCamera(player).Components.GetOrCreate<WorldInput>();
 	}
+
+	public static void CreateUndo(
+		this PlayerController player,
+		List<GameObject> objectsToUndo,
+		string undoName
+	)
+	{
+		var playerType = TypeLibrary.GetType("Player");
+		var undoType = TypeLibrary.GetType("UndoSystem+PlayerStack");
+		var createMethod = undoType.GetMethod("Create");
+		var undoEntryType = TypeLibrary.GetType("UndoSystem+Entry");
+		var addObjectMethod = undoEntryType.GetMethod("Add");
+
+		foreach (var component in player.Components.GetAll())
+		{
+			if (component.GetType().Name == "Player")
+			{
+				var undo = playerType.GetProperty("Undo").GetValue(component);
+				var undoEntry = createMethod.Invoke(undo);
+
+				foreach (var obj in objectsToUndo)
+				{
+					addObjectMethod.Invoke(undoEntry, [obj]);
+				}
+
+				undoEntryType.SetValue(undoEntry, "Name", undoName);
+			}
+		}
+	}
 }

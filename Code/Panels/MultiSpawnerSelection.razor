@@ -138,8 +138,7 @@
         }
 
         SetSandboxOwner(spawned);
-
-        Log.Info($"Spawned {spawned.Name}");
+        SetSandboxUndo(spawned, entry.Name);
 
         Close();
     }
@@ -159,6 +158,16 @@
         var desc = TypeLibrary.GetType("Ownable");
         var method = desc.GetStaticMethod("Set");
         method.Invoke(null, [obj, connection]);
+    }
+
+    void SetSandboxUndo(GameObject obj, string name)
+    {
+        var connection = Connection;
+        if (connection == null)
+            return;
+
+        var playerController = connection.GetPlayerController();
+        playerController?.CreateUndo([obj], name);
     }
 
 }
