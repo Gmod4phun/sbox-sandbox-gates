@@ -106,15 +106,19 @@
     public Vector3 SpawnPosition { get; set; }
     public Rotation SpawnRotation { get; set; }
 
+    public Connection Connection { get; set; }
+
     void ClickedItem(Entry entry)
     {
         var pos = SpawnPosition;
         var rot = SpawnRotation;
 
+        GameObject spawned = null;
+
         switch (entry.SpawnableType)
         {
             case SpawnableType.Dhd:
-                StargateSceneUtils.SpawnDhdPrefab(pos, rot, entry.PrefabPath);
+                spawned = StargateSceneUtils.SpawnDhdPrefab(pos, rot, entry.PrefabPath).GameObject;
                 break;
             case SpawnableType.Gate:
                 var gate = StargateSceneUtils.SpawnGatePrefab(pos, rot, entry.PrefabPath);
@@ -122,8 +126,20 @@
 
                 var isPegasusGate = entry.PrefabPath.Contains("pegasus");
                 Stargate.AddIris(gate, irisType: isPegasusGate ? StargateIris.IrisType.Atlantis : StargateIris.IrisType.Standard);
+
+                spawned = gate.GameObject;
                 break;
         }
+
+        if (spawned == null)
+        {
+            Log.Error($"Failed to spawn {entry.Name}");
+            return;
+        }
+
+        SetSandboxOwner(spawned);
+
+        Log.Info($"Spawned {spawned.Name}");
 
         Close();
     }
@@ -131,6 +147,18 @@
     void Close()
     {
         Destroy();
+    }
+
+    void SetSandboxOwner(GameObject obj)
+    {
+        var connection = Connection;
+        if (connection == null)
+            return;
+
+        // we will have to use TypeLibrary aka reflection to add the Ownable since we don't have a reference to the assembly where it's defined
+        var desc = TypeLibrary.GetType("Ownable");
+        var method = desc.GetStaticMethod("Set");
+        method.Invoke(null, [obj, connection]);
     }
 
 }
