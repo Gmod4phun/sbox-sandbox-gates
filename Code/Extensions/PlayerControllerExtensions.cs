@@ -25,7 +25,9 @@ public static class PlayerControllerExtensions
 
 	public static void EnsureWorldInput(this PlayerController player)
 	{
-		GetCamera(player).Components.GetOrCreate<WorldInput>();
+		var worldInput = GetCamera(player).Components.GetOrCreate<WorldInput>();
+		worldInput.LeftMouseAction = "use";
+		worldInput.RightMouseAction = "use";
 	}
 
 	public static void CreateUndo(
