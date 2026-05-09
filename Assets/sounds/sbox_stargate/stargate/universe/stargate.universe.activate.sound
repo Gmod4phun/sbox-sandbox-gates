@@ -1,12 +1,52 @@
 {
-	"sounds":
-	[
-		"sounds/sbox_stargate/stargate/universe/sgu_activate_mix.vsnd"
-	],
-	"UI": false,
-	"Volume": 1.500000,
-	"VolumeRandom": 0.000000,
-	"Pitch": 1.000000,
-	"PitchRandom": 0.000000,
-	"DistanceMax": 1000.000000
+  "UI": false,
+  "Volume": "1.5",
+  "Pitch": "1",
+  "Decibels": 70,
+  "SelectionMode": "Random",
+  "Sounds": [
+    "sounds/sbox_stargate/stargate/universe/sgu_activate_mix.vsnd"
+  ],
+  "Occlusion": true,
+  "AirAbsorption": true,
+  "Transmission": true,
+  "OcclusionRadius": 64,
+  "DistanceAttenuation": true,
+  "Distance": 3500,
+  "Falloff": [
+    {
+      "x": 0,
+      "y": 1,
+      "in": 0,
+      "out": -1.8,
+      "mode": "Mirrored"
+    },
+    {
+      "x": 0.0703125,
+      "y": 0.39500004,
+      "in": 3.5,
+      "out": -3.5,
+      "mode": "Mirrored"
+    },
+    {
+      "x": 0.2953125,
+      "y": 0.08722222,
+      "in": 0.14693911,
+      "out": -0.14693911,
+      "mode": "Mirrored"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "in": 0,
+      "out": 0,
+      "mode": "Mirrored"
+    }
+  ],
+  "DefaultMixer": {
+    "Name": "unknown",
+    "Id": "00000000-0000-0000-0000-000000000000"
+  },
+  "__references": [],
+  "__version": 1
 }
