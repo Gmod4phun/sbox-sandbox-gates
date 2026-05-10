@@ -965,9 +965,16 @@ namespace Sandbox.Components.Stargate
 				// );
 
 				// Play video from url for now, since some stuff is busted with loading videos from the filesystem from cloud
+				// _eventHorizonVideo.Play(
+				// 	"https://github.com/Gmod4phun/sbox-stargate-code/raw/refs/heads/master/assets/videos/event_horizon/event_horizon_loop.mp4"
+				// );
+
+				// Play from Data filesystem, should have been created by the EHVideoData component
 				_eventHorizonVideo.Play(
-					"https://github.com/Gmod4phun/sbox-stargate-code/raw/refs/heads/master/assets/videos/event_horizon/event_horizon_loop.mp4"
+					FileSystem.Data,
+					"videos/event_horizon/event_horizon_loop.mp4"
 				);
+
 				_eventHorizonVideo.Muted = true;
 				_eventHorizonVideo.Repeat = true;
 				_eventHorizonVideoInitialized = true;

@@ -44,7 +44,23 @@
         ]
       }
     ],
-    "Children": [],
+    "Children": [
+      {
+        "__guid": "105ca02e-98ec-49f4-8f5e-518d69eeb078",
+        "__version": 2,
+        "__Prefab": "prefabs/eh_video.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "3a43a30f-2d88-48de-b305-1f3356c37e82": "105ca02e-98ec-49f4-8f5e-518d69eeb078",
+          "b8c9195e-f398-468f-aa57-a50c869701a0": "511e8b29-2c9d-4722-9ba6-2a8681f79693"
+        }
+      }
+    ],
     "__properties": {
       "NetworkInterpolation": true,
       "TimeScale": 1,

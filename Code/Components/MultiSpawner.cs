@@ -15,12 +15,13 @@ public class MultiSpawner : Component
 		spawner.SpawnPosition = WorldPosition;
 		spawner.SpawnRotation = WorldRotation;
 
-		NewMethod(spawner);
+		FindOwnableConnection(spawner);
+		InitializeEHVideo();
 
 		DestroyGameObject();
 	}
 
-	private void NewMethod(MultiSpawnerSelection spawner)
+	private void FindOwnableConnection(MultiSpawnerSelection spawner)
 	{
 		// tries to find the Ownable component on the object get the connection
 		foreach (var c in GameObject.Components.GetAll())
@@ -39,5 +40,18 @@ public class MultiSpawner : Component
 				spawner.Connection = connection;
 			}
 		}
+	}
+
+	private void InitializeEHVideo()
+	{
+		var ehVideoData = Components.Get<EHVideoData>(FindMode.EverythingInSelfAndChildren);
+
+		if (ehVideoData == null)
+		{
+			Log.Warning("No EHVideoData component found, skipping video initialization.");
+			return;
+		}
+
+		ehVideoData.CreateVideoInDataFolder();
 	}
 }
