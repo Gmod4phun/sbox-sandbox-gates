@@ -51,9 +51,12 @@
         padding: 12px;
         width: 100%;
         display: flex;
-        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
 
         .text {
+            flex-direction: column;
             color: rgb(255, 128, 0);
         }
     }
@@ -64,7 +67,9 @@
     <div class="background">
 
         <div class="disclaimer_box">
-            <div class="text">DISCLAIMER: This is a work in progress, expect bugs and issues.</div>
+            <div class="text">DISCLAIMER: This is a work in progress, expect bugs and issues, especially in multiplayer. Known issues:</div>
+            <div class="text">Event Horizon collisions and teleports are unreliable</div>
+            <div class="text">Changing gate groups might make gates undialable</div>
         </div>
 
         <div class="list">
