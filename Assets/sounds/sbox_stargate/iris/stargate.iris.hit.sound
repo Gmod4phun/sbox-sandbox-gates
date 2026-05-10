@@ -12,7 +12,7 @@
   "Transmission": true,
   "OcclusionRadius": 64,
   "DistanceAttenuation": true,
-  "Distance": 5000,
+  "Distance": 2000,
   "Falloff": [
     {
       "x": 0,
@@ -22,17 +22,17 @@
       "mode": "Mirrored"
     },
     {
-      "x": 0.253125,
-      "y": 0.5227778,
+      "x": 0.0703125,
+      "y": 0.39500004,
       "in": 3.5,
       "out": -3.5,
       "mode": "Mirrored"
     },
     {
-      "x": 0.5734375,
+      "x": 0.2953125,
       "y": 0.08722222,
-      "in": 0.16,
-      "out": -0.16,
+      "in": 0.14693911,
+      "out": -0.14693911,
       "mode": "Mirrored"
     },
     {
