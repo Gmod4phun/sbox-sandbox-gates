@@ -52,7 +52,7 @@
     }
 
     .gate-type {
-        font-size: 18px;
+        font-size: 22px;
         font-weight: bold;
         color: #ffffff;
         pointer-events: none;
@@ -103,7 +103,7 @@
                     var gateTypeFormatted = $"| ({gateType})";
 
                     <div class="gate-item" onclick="@(() => ClickGate(otherAddress))">
-                        <div class="gate-address">@otherAddress.Replace("#", "?")</div>
+                        <div class="gate-address">@otherAddress</div>
                         <div class="gate-type">@gateTypeFormatted</div>
                     </div>
                 }
