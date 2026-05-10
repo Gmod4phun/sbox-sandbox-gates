@@ -33,7 +33,6 @@
 
         &:hover {
             background-color: rgba(255, 255, 255, 0.2);
-            border: 4px solid #00d5ff25;
         }
     }
 
@@ -47,12 +46,28 @@
     .text_close {
         color: #ff0000;
     }
+
+    .disclaimer_box {
+        padding: 12px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+
+        .text {
+            color: rgb(255, 128, 0);
+        }
+    }
+
 </style>
 
 <root>
     <div class="background">
-        <div class="list">
 
+        <div class="disclaimer_box">
+            <div class="text">DISCLAIMER: This is a work in progress, expect bugs and issues.</div>
+        </div>
+
+        <div class="list">
             @foreach (var entry in Entries)
             {
                 <div class="list-item" onclick="@(() => ClickedItem(entry))">
@@ -65,8 +80,8 @@
             <div class="list-item" onclick="@(() => Close())">
                 <div class="text text_close">Close selector</div>
             </div>
-            
         </div>
+
     </div>
 </root>
 
