@@ -1,0 +1,6 @@
+// THIS FILE IS AUTO-GENERATED
+
+Layer0
+{
+	shader "shaders/test_stencil_mask.shader"
+}

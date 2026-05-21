@@ -406,7 +406,248 @@
       "__version": 2,
       "__Prefab": "prefabs/stargatepegasus.prefab",
       "__PrefabInstancePatch": {
-        "AddedObjects": [],
+        "AddedObjects": [
+          {
+            "Id": {
+              "Type": "GameObject",
+              "IdValue": "d5da2eea-daee-45ec-9404-ee9137305dbf"
+            },
+            "Parent": {
+              "Type": "GameObject",
+              "IdValue": "82e4abb1-e86e-4ca6-97c0-f27121cc08b4"
+            },
+            "PreviousElement": {
+              "Type": "GameObject",
+              "IdValue": "0948345a-f297-4645-90fa-ee4d00bf2783"
+            },
+            "ContainerProperty": "Children",
+            "IsContainerArray": true,
+            "Data": {
+              "__guid": "d5da2eea-daee-45ec-9404-ee9137305dbf",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Point Light",
+              "Position": "3.63781738,1.41661837E-06,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "light_point,light",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [],
+              "Children": []
+            }
+          },
+          {
+            "Id": {
+              "Type": "Component",
+              "IdValue": "3f0b850a-c0e2-4b7a-8cd3-927cb9a82775"
+            },
+            "Parent": {
+              "Type": "GameObject",
+              "IdValue": "d5da2eea-daee-45ec-9404-ee9137305dbf"
+            },
+            "PreviousElement": null,
+            "ContainerProperty": "Components",
+            "IsContainerArray": true,
+            "Data": {
+              "__type": "Sandbox.PointLight",
+              "__guid": "3f0b850a-c0e2-4b7a-8cd3-927cb9a82775",
+              "__enabled": true,
+              "Flags": 0,
+              "Attenuation": 1,
+              "FogMode": "Enabled",
+              "FogStrength": 1,
+              "LightColor": "0.71078,2.89953,7.27702,1",
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Radius": 162.18002,
+              "ShadowBias": 0.0005,
+              "ShadowHardness": 0,
+              "Shadows": false
+            }
+          },
+          {
+            "Id": {
+              "Type": "GameObject",
+              "IdValue": "49b45080-0eac-4d7a-8f33-6fb269eb469a"
+            },
+            "Parent": {
+              "Type": "GameObject",
+              "IdValue": "82e4abb1-e86e-4ca6-97c0-f27121cc08b4"
+            },
+            "PreviousElement": {
+              "Type": "GameObject",
+              "IdValue": "d5da2eea-daee-45ec-9404-ee9137305dbf"
+            },
+            "ContainerProperty": "Children",
+            "IsContainerArray": true,
+            "Data": {
+              "__guid": "49b45080-0eac-4d7a-8f33-6fb269eb469a",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Iris",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "no_decal",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [],
+              "Children": []
+            }
+          },
+          {
+            "Id": {
+              "Type": "Component",
+              "IdValue": "9df5fc24-418f-4be4-90c1-468d54aabe0a"
+            },
+            "Parent": {
+              "Type": "GameObject",
+              "IdValue": "49b45080-0eac-4d7a-8f33-6fb269eb469a"
+            },
+            "PreviousElement": null,
+            "ContainerProperty": "Components",
+            "IsContainerArray": true,
+            "Data": {
+              "__type": "Sandbox.Components.Stargate.StargateIris",
+              "__guid": "9df5fc24-418f-4be4-90c1-468d54aabe0a",
+              "__enabled": true,
+              "Flags": 0,
+              "IrisCollider": {
+                "_type": "component",
+                "component_id": "d7ebc565-0a5b-4314-8202-be885ecada71",
+                "go": "49b45080-0eac-4d7a-8f33-6fb269eb469a",
+                "component_type": "ModelCollider"
+              },
+              "IrisModel": {
+                "_type": "component",
+                "component_id": "79918ec8-0e4b-4c61-983c-22c6805a03d7",
+                "go": "49b45080-0eac-4d7a-8f33-6fb269eb469a",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          },
+          {
+            "Id": {
+              "Type": "Component",
+              "IdValue": "79918ec8-0e4b-4c61-983c-22c6805a03d7"
+            },
+            "Parent": {
+              "Type": "GameObject",
+              "IdValue": "49b45080-0eac-4d7a-8f33-6fb269eb469a"
+            },
+            "PreviousElement": {
+              "Type": "Component",
+              "IdValue": "9df5fc24-418f-4be4-90c1-468d54aabe0a"
+            },
+            "ContainerProperty": "Components",
+            "IsContainerArray": true,
+            "Data": {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "79918ec8-0e4b-4c61-983c-22c6805a03d7",
+              "__enabled": true,
+              "Flags": 0,
+              "AnimationGraph": null,
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": null,
+              "CreateAttachments": false,
+              "CreateBoneObjects": false,
+              "LodOverride": null,
+              "MaterialGroup": null,
+              "MaterialOverride": null,
+              "Materials": null,
+              "Model": "models/sbox_stargate/iris/iris.vmdl",
+              "Morphs": {},
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Parameters": {
+                "bools": {},
+                "ints": {},
+                "floats": {},
+                "vectors": {},
+                "rotations": {}
+              },
+              "PlaybackRate": 1,
+              "RenderOptions": {
+                "GameLayer": true,
+                "OverlayLayer": false,
+                "BloomLayer": false,
+                "AfterUILayer": false
+              },
+              "RenderType": "On",
+              "Sequence": {
+                "Name": null,
+                "Looping": true,
+                "Blending": false
+              },
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": true
+            }
+          },
+          {
+            "Id": {
+              "Type": "Component",
+              "IdValue": "d7ebc565-0a5b-4314-8202-be885ecada71"
+            },
+            "Parent": {
+              "Type": "GameObject",
+              "IdValue": "49b45080-0eac-4d7a-8f33-6fb269eb469a"
+            },
+            "PreviousElement": {
+              "Type": "Component",
+              "IdValue": "79918ec8-0e4b-4c61-983c-22c6805a03d7"
+            },
+            "ContainerProperty": "Components",
+            "IsContainerArray": true,
+            "Data": {
+              "__type": "Sandbox.ModelCollider",
+              "__guid": "d7ebc565-0a5b-4314-8202-be885ecada71",
+              "__enabled": false,
+              "Flags": 0,
+              "ColliderFlags": 0,
+              "Elasticity": null,
+              "Friction": null,
+              "IsTrigger": false,
+              "Model": "models/sbox_stargate/iris/iris.vmdl",
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "OnObjectTriggerEnter": null,
+              "OnObjectTriggerExit": null,
+              "OnTriggerEnter": null,
+              "OnTriggerExit": null,
+              "RollingResistance": null,
+              "Static": false,
+              "Surface": null,
+              "SurfaceVelocity": "0,0,0"
+            }
+          }
+        ],
         "RemovedObjects": [],
         "PropertyOverrides": [
           {
@@ -432,6 +673,14 @@
             },
             "Property": "GateAddress",
             "Value": "QWERTY"
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "7fd8831c-4dc1-4b1a-8e5e-c58d29dbd734"
+            },
+            "Property": "IrisType",
+            "Value": "Standard"
           }
         ],
         "MovedObjects": []
@@ -682,18 +931,18 @@
       "CustomBounds": false
     },
     "GameObjectSystems": {
-      "Sandbox.SelectionSetsSystem": {
-        "Data": {
-          "SelectionSets": []
-        }
+      "Sandbox.MovieMaker.MovieRecorderSystem": {
+        "DisableClientRecording": false
       },
       "Sandbox.Clutter.ClutterGridSystem": {
         "Storage": {
           "$blob": "7ce867c0-037c-4568-a9e7-fbdf7f9196c8"
         }
       },
-      "Sandbox.MovieMaker.MovieRecorderSystem": {
-        "DisableClientRecording": false
+      "Sandbox.SelectionSetsSystem": {
+        "Data": {
+          "SelectionSets": []
+        }
       }
     }
   },

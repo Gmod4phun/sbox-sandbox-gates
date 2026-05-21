@@ -520,7 +520,7 @@ namespace Sandbox.Components.Stargate
 
 			var localCenter = Transform.World.PointToLocal(center);
 			var otherCenter = otherTransformRotated.PointToWorld(
-				localCenter.WithX(-localCenter.x - (isPlayer ? 2 : 0))
+				localCenter.WithX(-localCenter.x - (isPlayer ? -2 : 0))
 			); // move player forward 2 units (try to prevent triggering enter upon exit)
 
 			var localRot = Transform.World.RotationToLocal(ent.WorldRotation);
@@ -821,6 +821,9 @@ namespace Sandbox.Components.Stargate
 			if (!fromBack && Gate.IsIrisClosed)
 				return;
 
+			if (BufferFront.Concat(BufferBack).Contains(other))
+				return;
+
 			if (!IsFullyFormed)
 			{
 				DissolveEntity(other);
@@ -869,10 +872,12 @@ namespace Sandbox.Components.Stargate
 				if (IsEntityBehindEventHorizon(other)) // entered from front and exited behind the gate (should teleport)
 				{
 					OnEntityFullyEntered(other);
+					Log.Info("front enter, back exit");
 				}
 				else // entered from front and exited front (should just exit)
 				{
 					OnEntityExited(other);
+					Log.Info("front enter, front exit");
 				}
 			}
 			else // entered from back
@@ -880,10 +885,12 @@ namespace Sandbox.Components.Stargate
 				if (IsEntityBehindEventHorizon(other)) // entered from back and exited behind the gate (should just exit)
 				{
 					OnEntityExited(other, true);
+					Log.Info("back enter, back exit");
 				}
 				else // entered from back and exited front (should dissolve)
 				{
 					OnEntityFullyEntered(other, true);
+					Log.Info("back enter, front exit");
 				}
 			}
 		}

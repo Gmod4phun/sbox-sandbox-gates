@@ -1,0 +1,9 @@
+// THIS FILE IS AUTO-GENERATED
+
+Layer0
+{
+	shader "shaders/stencil_portal_mask.shader"
+
+	g_vClipPlaneNormal "[0.000 0.000 1.000]"
+	g_vClipPlanePoint "[0.000 0.000 0.000]"
+}
