@@ -1,9 +1,0 @@
-// THIS FILE IS AUTO-GENERATED
-
-Layer0
-{
-	shader "shaders/stencil_nodraw.shader"
-
-	//---- Rendering ----
-	F_DO_NOT_CAST_SHADOWS 1
-}
