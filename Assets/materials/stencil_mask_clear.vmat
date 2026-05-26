@@ -2,5 +2,5 @@
 
 Layer0
 {
-	shader "shaders/stencil_clear.shader"
+	shader "shaders/model_clipping/stencil_clear.shader"
 }

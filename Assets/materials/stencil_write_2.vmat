@@ -2,5 +2,8 @@
 
 Layer0
 {
-	shader "shaders/stencil_write_2.shader"
+	shader "shaders/model_clipping/stencil_write_2.shader"
+
+	g_vClipPlaneNormal "[0.000 0.000 1.000]"
+	g_vClipPlanePoint "[0.000 0.000 0.000]"
 }

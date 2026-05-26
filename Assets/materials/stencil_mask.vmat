@@ -2,5 +2,5 @@
 
 Layer0
 {
-	shader "shaders/test_stencil_mask.shader"
+	shader "shaders/model_clipping/stencil_mask.shader"
 }
