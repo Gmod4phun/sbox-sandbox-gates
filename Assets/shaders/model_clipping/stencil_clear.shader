@@ -81,6 +81,8 @@ PS
     RenderState(StencilEnable, true);
     RenderState(StencilFunc, NOT_EQUAL);
     RenderState(StencilPassOp, REPLACE);
+    RenderState(BackStencilFunc, NOT_EQUAL);
+    RenderState(BackStencilPassOp, REPLACE);
     // RenderState(StencilDepthFailOp, REPLACE);
     RenderState(StencilRef, 0);
     RenderState(StencilReadMask, 1);
