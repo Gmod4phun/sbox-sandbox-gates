@@ -5,17 +5,16 @@ public class RenderStencil : Component
 	[Property]
 	public ModelRenderer Renderer => Components.Get<ModelRenderer>();
 
-	Material stencilMat = Material.Load("materials/stencil_mask.vmat");
-	Material stencilClearMat = Material.Load("materials/stencil_mask_clear.vmat");
-	Material stencilWrite2Mat = Material.Load("materials/stencil_write_2.vmat");
-	Material cullNearMat = Material.Load("materials/model_clipping/cull_near.vmat");
-	Material drawInsideMat = Material.Load("materials/model_clipping/draw_inside.vmat");
-
 	[Property]
 	public GameObject ClipPlaneOrigin { get; set; }
 
 	[Property]
 	public bool InvertNormal { get; set; } = false;
+
+	Material matCullFar = Material.FromShader("shaders/model_clipping/stencil_cull_far.shader");
+	Material matMaskNear = Material.FromShader("shaders/model_clipping/stencil_mask_near.shader");
+	Material matCullNear = Material.FromShader("shaders/model_clipping/stencil_cull_near.shader");
+	Material matClear = Material.FromShader("shaders/model_clipping/stencil_clear.shader");
 
 	CommandList _cmdListBefore = new();
 	CommandList _cmdListAfter = new();
@@ -42,7 +41,7 @@ public class RenderStencil : Component
 	{
 		base.OnPreRender();
 
-		if (stencilMat == null || stencilClearMat == null)
+		if (matCullFar == null || matMaskNear == null || matCullNear == null || matClear == null)
 		{
 			return;
 		}
@@ -68,24 +67,14 @@ public class RenderStencil : Component
 			normal = -normal;
 		}
 
-		stencilMat.Set("g_vClipPlaneNormal", normal);
-		stencilMat.Set("g_vClipPlanePoint", point);
-		stencilClearMat.Set("g_vClipPlaneNormal", normal);
-		stencilClearMat.Set("g_vClipPlanePoint", point);
-		stencilWrite2Mat.Set("g_vClipPlaneNormal", normal);
-		stencilWrite2Mat.Set("g_vClipPlanePoint", point);
-
-		cullNearMat.Set("g_vClipPlaneNormal", normal);
-		cullNearMat.Set("g_vClipPlanePoint", point);
-		drawInsideMat.Set("g_vClipPlaneNormal", normal);
-		drawInsideMat.Set("g_vClipPlanePoint", point);
-
 		var activeCamera = Scene.Camera;
-
 		if (!activeCamera.IsValid())
 		{
 			return;
 		}
+
+		_cmdListBefore.Attributes.Set("ClipPlaneNormal", normal);
+		_cmdListBefore.Attributes.Set("ClipPlanePoint", point);
 
 		// calc if we are behind or before the plane based on camera position
 		var isCameraInFront = Vector3.Dot(activeCamera.WorldTransform.Position - point, normal) > 0;
@@ -103,28 +92,25 @@ public class RenderStencil : Component
 	void DrawRenderersCullNear()
 	{
 		// first pass defines the area where the model will be invisible
-		_cmdListBefore.DrawRenderer(Renderer, new RendererSetup() { Material = cullNearMat });
+		_cmdListBefore.DrawRenderer(Renderer, new RendererSetup() { Material = matCullNear });
 
 		// now the model is rendered automatically, masked by the first pass
 
-		// draw inside
-		_cmdListAfter.DrawRenderer(Renderer, new RendererSetup() { Material = drawInsideMat });
-
 		// stencil is cleared here to avoid affecting other stuff
-		_cmdListAfter.DrawRenderer(Renderer, new RendererSetup() { Material = stencilClearMat });
+		_cmdListAfter.DrawRenderer(Renderer, new RendererSetup() { Material = matClear });
 	}
 
 	void DrawRenderersCullFar()
 	{
 		// first pass defines the area where the model will be visible
-		_cmdListBefore.DrawRenderer(Renderer, new RendererSetup() { Material = stencilWrite2Mat });
+		_cmdListBefore.DrawRenderer(Renderer, new RendererSetup() { Material = matMaskNear });
 
 		// second pass inverts that area, defining the area where the model will be invisible
-		_cmdListBefore.DrawRenderer(Renderer, new RendererSetup() { Material = stencilMat });
+		_cmdListBefore.DrawRenderer(Renderer, new RendererSetup() { Material = matCullFar });
 
 		// now the model is rendered automatically, masked by the second pass
 
 		// stencil is cleared here to avoid affecting other stuff
-		_cmdListAfter.DrawRenderer(Renderer, new RendererSetup() { Material = stencilClearMat });
+		_cmdListAfter.DrawRenderer(Renderer, new RendererSetup() { Material = matClear });
 	}
 }

@@ -71,13 +71,6 @@ PS
 #define CULL_MODE_ALREADY_SET
 
 #include "common/pixel.hlsl"
-
-    // World-space clip plane
-    float3 g_vClipPlaneNormal < Default3(0, 0, 1);
-    > ;
-    float3 g_vClipPlanePoint < Default3(0, 0, 0);
-    > ;
-
     // Write nothing to color buffer; only update stencil
     RenderState(BlendEnable, true);
     RenderState(SrcBlend, ZERO);
@@ -90,21 +83,17 @@ PS
     RenderState(DepthWriteEnable, false);
 
     RenderState(StencilEnable, true);
-    RenderState(StencilFunc, ALWAYS);
+    RenderState(StencilFunc, NOT_EQUAL);
     RenderState(StencilPassOp, REPLACE);
-    RenderState(BackStencilFunc, ALWAYS);
+    RenderState(BackStencilFunc, NOT_EQUAL);
     RenderState(BackStencilPassOp, REPLACE);
-    RenderState(StencilRef, 1);
+    RenderState(StencilRef, 5);
+    RenderState(StencilReadMask, 4);
     RenderState(StencilWriteMask, 1);
 
     PixelOutput MainPs(PixelInput i)
     {
         PixelOutput o;
-
-        float3 vWorldPos = i.vPositionWithOffsetWs.xyz + g_vHighPrecisionLightingOffsetWs.xyz;
-        float dist = dot(vWorldPos - g_vClipPlanePoint, g_vClipPlaneNormal);
-        clip(-dist);
-
         o.vColor = float4(0, 1, 0, 1);
         return o;
     }

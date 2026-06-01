@@ -60,12 +60,6 @@ PS
 #define CULL_MODE_ALREADY_SET
 
 #include "common/pixel.hlsl"
-
-    float3 g_vClipPlaneNormal < Default3(0, 0, 1);
-    > ;
-    float3 g_vClipPlanePoint < Default3(0, 0, 0);
-    > ;
-
     // Write nothing to color buffer
     RenderState(BlendEnable, true);
     RenderState(SrcBlend, ZERO);
@@ -85,18 +79,13 @@ PS
     RenderState(BackStencilPassOp, REPLACE);
     // RenderState(StencilDepthFailOp, REPLACE);
     RenderState(StencilRef, 0);
-    RenderState(StencilReadMask, 1);
-    RenderState(StencilWriteMask, 1);
+    RenderState(StencilReadMask, 5);
+    RenderState(StencilWriteMask, 5);
 
     PixelOutput MainPs(PixelInput i)
     {
         PixelOutput o;
-
-        // float3 vWorldPos = i.vPositionWithOffsetWs.xyz + g_vHighPrecisionLightingOffsetWs.xyz;
-        // float dist = dot(vWorldPos - g_vClipPlanePoint, g_vClipPlaneNormal);
-        // clip(dist);
-
-        o.vColor = float4(0, 0, 1, 1);
+        o.vColor = float4(1, 0, 0, 1);
         return o;
     }
 }
