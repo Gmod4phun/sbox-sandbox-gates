@@ -11,6 +11,12 @@ public class RenderStencil : Component
 	[Property]
 	public bool InvertNormal { get; set; } = false;
 
+	[Button]
+	public void AddToChildrenRecursiveBtn()
+	{
+		AddToChildrenRecursive(this);
+	}
+
 	Material matCullFar = Material.FromShader("shaders/model_clipping/stencil_cull_far.shader");
 	Material matMaskNear = Material.FromShader("shaders/model_clipping/stencil_mask_near.shader");
 	Material matCullNear = Material.FromShader("shaders/model_clipping/stencil_cull_near.shader");
@@ -28,10 +34,6 @@ public class RenderStencil : Component
 			Log.Warning("Renderer is not set for RenderStencil component.");
 			return;
 		}
-
-		ClipPlaneOrigin = Scene
-			.GetAllObjects(true)
-			.FirstOrDefault(x => x.Name == "stargatepegasus");
 
 		Renderer.ExecuteBefore = _cmdListBefore;
 		Renderer.ExecuteAfter = _cmdListAfter;
@@ -59,7 +61,7 @@ public class RenderStencil : Component
 			return;
 		}
 
-		var normal = ClipPlaneOrigin.WorldTransform.Backward;
+		var normal = ClipPlaneOrigin.WorldTransform.Forward;
 		var point = ClipPlaneOrigin.WorldTransform.Position;
 
 		if (InvertNormal)
@@ -112,5 +114,29 @@ public class RenderStencil : Component
 
 		// stencil is cleared here to avoid affecting other stuff
 		_cmdListAfter.DrawRenderer(Renderer, new RendererSetup() { Material = matClear });
+	}
+
+	protected override void OnDestroy()
+	{
+		base.OnDestroy();
+
+		Renderer?.ExecuteBefore = null;
+		Renderer?.ExecuteAfter = null;
+
+		_cmdListBefore.Reset();
+		_cmdListAfter.Reset();
+	}
+
+	public static void AddToChildrenRecursive(RenderStencil parent)
+	{
+		var childRenderers = parent.Components.GetAll<ModelRenderer>(
+			FindMode.EverythingInDescendants
+		);
+		foreach (var renderer in childRenderers)
+		{
+			var newComponent = renderer.GameObject.Components.GetOrCreate<RenderStencil>();
+			newComponent.ClipPlaneOrigin = parent.ClipPlaneOrigin;
+			newComponent.InvertNormal = parent.InvertNormal;
+		}
 	}
 }
