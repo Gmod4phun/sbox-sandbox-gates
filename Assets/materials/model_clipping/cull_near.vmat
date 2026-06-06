@@ -1,9 +1,0 @@
-// THIS FILE IS AUTO-GENERATED
-
-Layer0
-{
-	shader "shaders/model_clipping/stencil_mask_cull_near.shader"
-
-	g_vClipPlaneNormal "[0.000 0.000 1.000]"
-	g_vClipPlanePoint "[0.000 0.000 0.000]"
-}
