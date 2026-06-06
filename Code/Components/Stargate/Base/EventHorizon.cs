@@ -111,6 +111,104 @@ namespace Sandbox.Components.Stargate
 			_eventHorizonVideo = new();
 		}
 
+		public CameraComponent EHDebugCamera { get; set; }
+		public Texture EHDebugCameraRT { get; set; }
+		public ModelRenderer EhDebugCircleRenderer { get; set; }
+
+		void CreateDebugEhCircle()
+		{
+			var debugCircle = new GameObject
+			{
+				Name = "EH Debug Circle",
+				WorldTransform = WorldTransform
+			};
+			debugCircle.SetParent(GameObject);
+
+			EhDebugCircleRenderer = debugCircle.Components.GetOrCreate<ModelRenderer>();
+			EhDebugCircleRenderer.Model = Model.Load(
+				"models/sbox_stargate/event_horizon/event_horizon_debug.vmdl"
+			);
+			EhDebugCircleRenderer.RenderType = ModelRenderer.ShadowRenderType.Off;
+
+			EhDebugCircleRenderer.Tags.Add("debug_circle");
+		}
+
+		void CreateDebugCamera()
+		{
+			var camObject = new GameObject
+			{
+				Name = "EH Debug Camera",
+				WorldTransform = WorldTransform
+			};
+			camObject.SetParent(GameObject);
+
+			EHDebugCamera = camObject.Components.Create<CameraComponent>(false);
+			EHDebugCameraRT = Texture
+				.CreateRenderTarget()
+				.WithDynamicUsage()
+				.WithUAVBinding()
+				.WithScreenFormat()
+				.WithSize((int)Screen.Width, (int)Screen.Height)
+				.Create("EHDebugRT_" + Id.ToString());
+
+			EHDebugCamera.RenderExcludeTags.Add("debug_circle");
+		}
+
+		protected override void OnStart()
+		{
+			base.OnStart();
+
+			CreateDebugEhCircle();
+			CreateDebugCamera();
+		}
+
+		void UpdateDebugCamera()
+		{
+			var sceneCamera = Scene.Camera;
+			if (!sceneCamera.IsValid() || !EHDebugCamera.IsValid())
+			{
+				return;
+			}
+
+			var otherEH = GetOther();
+			if (!otherEH.IsValid())
+			{
+				return;
+			}
+
+			var newTransform = CalcMirrorTransform(sceneCamera.WorldTransform);
+
+			EHDebugCamera.WorldTransform = newTransform;
+
+			EHDebugCamera.FieldOfView = sceneCamera.FieldOfView;
+			EHDebugCamera.FovAxis = sceneCamera.FovAxis;
+			EHDebugCamera.IsMainCamera = false;
+
+			EHDebugCamera.ZNear = 1f;
+
+			var otherEhPlane = new Plane(otherEH.WorldPosition, otherEH.WorldRotation.Forward);
+			EHDebugCamera.CustomProjectionMatrix = EHDebugCamera.CalculateObliqueMatrix(
+				otherEhPlane
+			);
+
+			var shouldDrawDebug = Gate.DebugDrawOtherView && !IsCameraBehindEventHorizon();
+
+			if ((_shouldBeOn && !_isOn) || _shouldBeOff)
+			{
+				shouldDrawDebug = false;
+			}
+
+			EhDebugCircleRenderer.Enabled = shouldDrawDebug;
+			EhDebugCircleRenderer?.SceneObject?.Batchable = false;
+
+			EHDebugCamera.RenderToTexture(EHDebugCameraRT);
+
+			if (shouldDrawDebug)
+			{
+				EhDebugCircleRenderer?.Attributes.Set("ColorTexture", EHDebugCameraRT);
+			}
+		}
+
 		public async void CreateKawoosh(float delay)
 		{
 			await GameTask.DelaySeconds(delay);
@@ -410,8 +508,17 @@ namespace Sandbox.Components.Stargate
 			if (!EventHorizonModel.IsValid())
 				return;
 
+			var isDebug = Gate.DebugDrawOtherView;
+
 			// draw the EH at 0.6 alpha when looking at it from behind
 			var behind = IsCameraBehindEventHorizon();
+			var origBehind = behind;
+
+			if (isDebug)
+			{
+				behind = true;
+			}
+
 			EventHorizonModel.Tint = EventHorizonModel.Tint.WithAlpha(behind ? 0.6f : 1f);
 
 			// adjust translucent/opaque flags
@@ -421,6 +528,17 @@ namespace Sandbox.Components.Stargate
 				// so.Flags.CastShadows = false;
 				so.Flags.IsTranslucent = establishing || behind;
 				so.Flags.IsOpaque = !so.Flags.IsTranslucent;
+
+				if (isDebug)
+				{
+					so.Transform = WorldTransform.WithRotation(
+						WorldRotation.RotateAroundAxis(Vector3.Up, origBehind ? 0 : 180)
+					);
+				}
+				else
+				{
+					so.Transform = WorldTransform;
+				}
 			}
 		}
 
@@ -472,6 +590,32 @@ namespace Sandbox.Components.Stargate
 			newDir = -newDir;
 
 			return Tuple.Create(newPos, newDir);
+		}
+
+		/// <summary>
+		/// Should calculate the mirrored transform relative to the other event horizon. Think camera looking through one EH, seeing out from the other EH.
+		/// Different from CalcExitPointAndDir, this should take rotation into account, and not swap left/right directions.
+		/// Should be used for things like the debug camera.
+		/// Basically should take our world transform, convert it local of this EH, change it to local of the other EH to get new world transform, and rotate 180 degrees around up axis.
+		/// </summary>
+		/// <param name="transform"></param>
+		/// <returns></returns>
+		public Transform CalcMirrorTransform(Transform transform)
+		{
+			var other = GetOther();
+
+			if (!other.IsValid())
+				return transform;
+
+			var otherLocal = Scene.Transform.World.ToLocal(other.Transform.World);
+
+			var newTransform = Transform.World.ToLocal(transform);
+			newTransform = otherLocal.ToWorld(newTransform);
+
+			return newTransform.RotateAround(
+				other.WorldPosition,
+				Rotation.FromAxis(other.WorldRotation.Up, 180)
+			);
 		}
 
 		// TELEPORT
@@ -905,6 +1049,8 @@ namespace Sandbox.Components.Stargate
 
 			BufferCleanupLogic(BufferFront);
 			BufferCleanupLogic(BufferBack);
+
+			// UpdateDebugCamera();
 		}
 
 		protected override void OnUpdate()
@@ -989,13 +1135,9 @@ namespace Sandbox.Components.Stargate
 
 			_eventHorizonVideo?.Present();
 
-			if (
-				EventHorizonModel.IsValid()
-				&& EventHorizonModel.SceneObject.IsValid()
-				&& _eventHorizonVideo.Texture.IsLoaded
-			)
+			if (EventHorizonModel.IsValid() && _eventHorizonVideo.Texture.IsLoaded)
 			{
-				EventHorizonModel.SceneObject.Attributes.Set("Color", _eventHorizonVideo.Texture);
+				EventHorizonModel.Attributes.Set("Color", _eventHorizonVideo.Texture);
 			}
 		}
 
@@ -1013,6 +1155,7 @@ namespace Sandbox.Components.Stargate
 			ClientAlphaRenderLogic();
 			// ClientLightAnimationLogic();
 			UseVideoAsTexture();
+			UpdateDebugCamera();
 		}
 
 		protected override void OnDestroy()
