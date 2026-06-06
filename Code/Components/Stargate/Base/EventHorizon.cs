@@ -1125,7 +1125,7 @@ namespace Sandbox.Components.Stargate
 				// Play from Data filesystem, should have been created by the EHVideoData component
 				_eventHorizonVideo.Play(
 					FileSystem.Data,
-					"videos/event_horizon/event_horizon_loop.mp4"
+					"videos/event_horizon/event_horizon_loop_av1.mp4"
 				);
 
 				_eventHorizonVideo.Muted = true;
