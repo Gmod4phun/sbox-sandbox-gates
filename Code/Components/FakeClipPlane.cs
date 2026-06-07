@@ -1,6 +1,6 @@
 using Sandbox.Rendering;
 
-public class RenderStencil : Component
+public class FakeClipPlane : Component
 {
 	[Property]
 	public ModelRenderer Renderer => Components.Get<ModelRenderer>();
@@ -127,14 +127,14 @@ public class RenderStencil : Component
 		_cmdListAfter.Reset();
 	}
 
-	public static void AddToChildrenRecursive(RenderStencil parent)
+	public static void AddToChildrenRecursive(FakeClipPlane parent)
 	{
 		var childRenderers = parent.Components.GetAll<ModelRenderer>(
 			FindMode.EverythingInDescendants
 		);
 		foreach (var renderer in childRenderers)
 		{
-			var newComponent = renderer.GameObject.Components.GetOrCreate<RenderStencil>();
+			var newComponent = renderer.GameObject.Components.GetOrCreate<FakeClipPlane>();
 			newComponent.ClipPlaneOrigin = parent.ClipPlaneOrigin;
 			newComponent.InvertNormal = parent.InvertNormal;
 		}
