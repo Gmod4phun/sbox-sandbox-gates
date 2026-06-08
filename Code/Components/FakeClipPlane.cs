@@ -1,9 +1,10 @@
+using System.Collections.ObjectModel;
 using Sandbox.Rendering;
 
 public class FakeClipPlane : Component
 {
 	[Property]
-	public ModelRenderer Renderer => Components.Get<ModelRenderer>();
+	public ObservableCollection<ModelRenderer> Renderers { get; } = [];
 
 	[Property]
 	public GameObject ClipPlaneOrigin { get; set; }
@@ -17,26 +18,78 @@ public class FakeClipPlane : Component
 		AddToChildrenRecursive(this);
 	}
 
+	[Button]
+	public void Test()
+	{
+		// add all existing renderers to the list
+		foreach (
+			var renderer in Scene.Components.GetAll<ModelRenderer>(FindMode.EverythingInDescendants)
+		)
+		{
+			if (renderer.GameObject.Name.Contains("gate"))
+			{
+				Renderers.Add(renderer);
+			}
+		}
+	}
+
 	Material matCullFar = Material.FromShader("shaders/model_clipping/stencil_cull_far.shader");
 	Material matMaskNear = Material.FromShader("shaders/model_clipping/stencil_mask_near.shader");
 	Material matCullNear = Material.FromShader("shaders/model_clipping/stencil_cull_near.shader");
 	Material matClear = Material.FromShader("shaders/model_clipping/stencil_clear.shader");
 
-	CommandList _cmdListBefore = new();
-	CommandList _cmdListAfter = new();
-
 	protected override void OnStart()
 	{
 		base.OnStart();
 
-		if (!Renderer.IsValid())
+		ClipPlaneOrigin = GameObject;
+
+		Renderers.CollectionChanged += (sender, args) =>
 		{
-			Log.Warning("Renderer is not set for RenderStencil component.");
+			if (args.NewItems != null)
+			{
+				foreach (ModelRenderer renderer in args.NewItems)
+				{
+					AddRenderer(renderer);
+				}
+			}
+
+			if (args.OldItems != null)
+			{
+				foreach (ModelRenderer renderer in args.OldItems)
+				{
+					RemoveRenderer(renderer);
+				}
+			}
+		};
+	}
+
+	static void AddRenderer(ModelRenderer renderer)
+	{
+		if (!renderer.IsValid())
 			return;
+
+		renderer.ExecuteBefore = new CommandList();
+		renderer.ExecuteAfter = new CommandList();
+	}
+
+	static void RemoveRenderer(ModelRenderer renderer)
+	{
+		if (!renderer.IsValid())
+			return;
+
+		renderer.ExecuteBefore = null;
+		renderer.ExecuteAfter = null;
+	}
+
+	void RemoveAllRenderers()
+	{
+		foreach (var renderer in Renderers)
+		{
+			RemoveRenderer(renderer);
 		}
 
-		Renderer.ExecuteBefore = _cmdListBefore;
-		Renderer.ExecuteAfter = _cmdListAfter;
+		Renderers.Clear();
 	}
 
 	protected override void OnPreRender()
@@ -48,15 +101,12 @@ public class FakeClipPlane : Component
 			return;
 		}
 
-		_cmdListBefore.Reset();
-		_cmdListAfter.Reset();
-
 		if (!ClipPlaneOrigin.IsValid())
 		{
 			return;
 		}
 
-		if (!Renderer.IsValid())
+		if (Renderers.Count == 0)
 		{
 			return;
 		}
@@ -75,8 +125,21 @@ public class FakeClipPlane : Component
 			return;
 		}
 
-		_cmdListBefore.Attributes.Set("ClipPlaneNormal", normal);
-		_cmdListBefore.Attributes.Set("ClipPlanePoint", point);
+		foreach (var renderer in Renderers)
+		{
+			if (
+				!renderer.IsValid()
+				|| renderer.ExecuteBefore == null
+				|| renderer.ExecuteAfter == null
+			)
+				continue;
+
+			renderer.ExecuteBefore.Reset();
+			renderer.ExecuteAfter.Reset();
+
+			renderer.ExecuteBefore.Attributes.Set("ClipPlaneNormal", normal);
+			renderer.ExecuteBefore.Attributes.Set("ClipPlanePoint", point);
+		}
 
 		// calc if we are behind or before the plane based on camera position
 		var isCameraInFront = Vector3.Dot(activeCamera.WorldTransform.Position - point, normal) > 0;
@@ -93,38 +156,69 @@ public class FakeClipPlane : Component
 
 	void DrawRenderersCullNear()
 	{
-		// first pass defines the area where the model will be invisible
-		_cmdListBefore.DrawRenderer(Renderer, new RendererSetup() { Material = matCullNear });
+		foreach (var renderer in Renderers)
+		{
+			if (
+				!renderer.IsValid()
+				|| renderer.ExecuteBefore == null
+				|| renderer.ExecuteAfter == null
+			)
+				continue;
 
-		// now the model is rendered automatically, masked by the first pass
+			// first pass defines the area where the model will be invisible
+			renderer.ExecuteBefore.DrawRenderer(
+				renderer,
+				new RendererSetup() { Material = matCullNear }
+			);
 
-		// stencil is cleared here to avoid affecting other stuff
-		_cmdListAfter.DrawRenderer(Renderer, new RendererSetup() { Material = matClear });
+			// now the model is rendered automatically, masked by the first pass
+
+			// stencil is cleared here to avoid affecting other stuff
+			renderer.ExecuteAfter.DrawRenderer(
+				renderer,
+				new RendererSetup() { Material = matClear }
+			);
+		}
 	}
 
 	void DrawRenderersCullFar()
 	{
-		// first pass defines the area where the model will be visible
-		_cmdListBefore.DrawRenderer(Renderer, new RendererSetup() { Material = matMaskNear });
+		foreach (var renderer in Renderers)
+		{
+			if (
+				!renderer.IsValid()
+				|| renderer.ExecuteBefore == null
+				|| renderer.ExecuteAfter == null
+			)
+				continue;
 
-		// second pass inverts that area, defining the area where the model will be invisible
-		_cmdListBefore.DrawRenderer(Renderer, new RendererSetup() { Material = matCullFar });
+			// first pass defines the area where the model will be visible
+			renderer.ExecuteBefore.DrawRenderer(
+				renderer,
+				new RendererSetup() { Material = matMaskNear }
+			);
 
-		// now the model is rendered automatically, masked by the second pass
+			// second pass inverts that area, defining the area where the model will be invisible
+			renderer.ExecuteBefore.DrawRenderer(
+				renderer,
+				new RendererSetup() { Material = matCullFar }
+			);
 
-		// stencil is cleared here to avoid affecting other stuff
-		_cmdListAfter.DrawRenderer(Renderer, new RendererSetup() { Material = matClear });
+			// now the model is rendered automatically, masked by the second pass
+
+			// stencil is cleared here to avoid affecting other stuff
+			renderer.ExecuteAfter.DrawRenderer(
+				renderer,
+				new RendererSetup() { Material = matClear }
+			);
+		}
 	}
 
 	protected override void OnDestroy()
 	{
 		base.OnDestroy();
 
-		Renderer?.ExecuteBefore = null;
-		Renderer?.ExecuteAfter = null;
-
-		_cmdListBefore.Reset();
-		_cmdListAfter.Reset();
+		RemoveAllRenderers();
 	}
 
 	public static void AddToChildrenRecursive(FakeClipPlane parent)
@@ -132,6 +226,7 @@ public class FakeClipPlane : Component
 		var childRenderers = parent.Components.GetAll<ModelRenderer>(
 			FindMode.EverythingInDescendants
 		);
+
 		foreach (var renderer in childRenderers)
 		{
 			var newComponent = renderer.GameObject.Components.GetOrCreate<FakeClipPlane>();
