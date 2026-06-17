@@ -911,6 +911,110 @@
         "69ee2086-2da9-40e0-a434-84e04f97e3e2": "73fb8f9a-e554-4dbd-8515-eefa28de972c",
         "552bcb08-dea0-4b98-8cf6-23cb838120bf": "749f5d51-50b3-4d65-b198-2f86dea08c69"
       }
+    },
+    {
+      "__guid": "e9dfb9b5-d8ca-4353-8e98-e8a768a7fda8",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Plane",
+      "Position": "169.166321,191.811508,14.1934814",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "69099871-0308-4e2d-9992-9c44ff96db9d",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": "models/dev/plane.vmdl",
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "RippleController",
+          "__guid": "8336fadf-8460-4a9c-bb20-ec8a98b2f632",
+          "__enabled": true,
+          "Flags": 0,
+          "dispersion": 0.99,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "rippleActive": true,
+          "ripplePosX": 0.5,
+          "ripplePosY": 0.5,
+          "rippleRenderer": null
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "af9c147d-bfd8-4924-9c59-3bd3f3295a35",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Point Light",
+          "Position": "20.7587128,0,26.2029724",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "light_point,light",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.PointLight",
+              "__guid": "1e4a3edb-57fa-408c-8d26-0a4c485b366c",
+              "__enabled": true,
+              "Flags": 0,
+              "Attenuation": 1,
+              "Contribution": "Diffuse, Specular, Transmissive",
+              "FogMode": "Enabled",
+              "FogStrength": 1,
+              "LightColor": "2.10791,1.0667,0.37256,1",
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Radius": 129.91014,
+              "ShadowBias": 0.0005,
+              "ShadowHardness": 0,
+              "Shadows": true
+            }
+          ],
+          "Children": []
+        }
+      ]
     }
   ],
   "SceneProperties": {
