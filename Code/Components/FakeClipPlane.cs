@@ -26,10 +26,10 @@ public class FakeClipPlane : Component
 			var renderer in Scene.Components.GetAll<ModelRenderer>(FindMode.EverythingInDescendants)
 		)
 		{
-			if (renderer.GameObject.Name.Contains("gate"))
-			{
-				Renderers.Add(renderer);
-			}
+			// if (renderer.GameObject.Name.Contains("gate"))
+			// {
+			Renderers.Add(renderer);
+			// }
 		}
 	}
 

@@ -60,35 +60,35 @@
             color: rgb(255, 128, 0);
         }
     }
-
 </style>
 
 <root>
     <div class="background">
 
         <div class="disclaimer_box">
-            <div class="text">DISCLAIMER: This is a work in progress, expect bugs and issues, especially in multiplayer. Known issues:</div>
-            <div class="text">Event Horizon collisions and teleports are unreliable</div>
-            <div class="text">Changing gate groups might make gates undialable</div>
-        </div>
-
-        <div class="list">
-            @foreach (var entry in Entries)
-            {
-                <div class="list-item" onclick="@(() => ClickedItem(entry))">
-                    <div class="text">@entry.Name</div>
-                </div>
-            }
-
-            <div style="height: 20px;"></div>
-
-            <div class="list-item" onclick="@(() => Close())">
-                <div class="text text_close">Close selector</div>
+            <div class="text">DISCLAIMER: This is a work in progress, expect bugs and issues, especially in multiplayer.
+                Known issues:</div>
+                <div class="text">Event Horizon collisions and teleports are unreliable</div>
+                <div class="text">Changing gate groups might make gates undialable</div>
             </div>
-        </div>
 
-    </div>
-</root>
+            <div class="list">
+                @foreach (var entry in Entries)
+                {
+                    <div class="list-item" onclick="@(() => ClickedItem(entry))">
+                        <div class="text">@entry.Name</div>
+                    </div>
+                }
+
+                <div style="height: 20px;"></div>
+
+                <div class="list-item" onclick="@(() => Close())">
+                    <div class="text text_close">Close selector</div>
+                </div>
+            </div>
+
+        </div>
+    </root>
 
 @code {
 
@@ -174,10 +174,7 @@
         if (connection == null)
             return;
 
-        // we will have to use TypeLibrary aka reflection to add the Ownable since we don't have a reference to the assembly where it's defined
-        var desc = TypeLibrary.GetType("Ownable");
-        var method = desc.GetStaticMethod("Set");
-        method.Invoke(null, [obj, connection]);
+        Ownable.Set(obj, connection);
     }
 
     void SetSandboxUndo(GameObject obj, string name)

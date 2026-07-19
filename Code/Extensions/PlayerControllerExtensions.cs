@@ -36,26 +36,16 @@ public static class PlayerControllerExtensions
 		string undoName
 	)
 	{
-		var playerType = TypeLibrary.GetType("Player");
-		var undoType = TypeLibrary.GetType("UndoSystem+PlayerStack");
-		var createMethod = undoType.GetMethod("Create");
-		var undoEntryType = TypeLibrary.GetType("UndoSystem+Entry");
-		var addObjectMethod = undoEntryType.GetMethod("Add");
-
-		foreach (var component in player.Components.GetAll())
+		if (player.Components.TryGet<Player>(out var playerComponent))
 		{
-			if (component.GetType().Name == "Player")
+			var undoEntry = playerComponent.Undo.Create();
+
+			foreach (var obj in objectsToUndo)
 			{
-				var undo = playerType.GetProperty("Undo").GetValue(component);
-				var undoEntry = createMethod.Invoke(undo);
-
-				foreach (var obj in objectsToUndo)
-				{
-					addObjectMethod.Invoke(undoEntry, [obj]);
-				}
-
-				undoEntryType.SetValue(undoEntry, "Name", undoName);
+				undoEntry.Add(obj);
 			}
+
+			undoEntry.Name = undoName;
 		}
 	}
 }
