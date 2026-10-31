@@ -56,16 +56,22 @@ public class RippleController : Component
 		rippleRenderer = Components.Get<ModelRenderer>();
 	}
 
-	TimeSince lastUpdate = 0;
+	const float StepTime = 1f / 120f;
+	const int MaxStepsPerFrame = 4;
+
+	float accumulator = 0f;
 
 	protected override void OnPreRender()
 	{
 		base.OnPreRender();
 
-		var shouldUpdate = lastUpdate > 0.00625f;
-		if (shouldUpdate)
+		accumulator += Time.Delta;
+
+		int steps = 0;
+		while (accumulator >= StepTime && steps < MaxStepsPerFrame)
 		{
-			lastUpdate = 0;
+			accumulator -= StepTime;
+			steps++;
 
 			var mousePos = Mouse.Position / Screen.Height;
 
@@ -82,6 +88,10 @@ public class RippleController : Component
 			// Graphics.CopyTexture(debugOutput, rippleNormalTexture);
 		}
 
+		// Drop excess time after hitting the cap to avoid a spiral of death
+		if (steps == MaxStepsPerFrame)
+			accumulator = 0f;
+
 		rippleRenderer.Attributes.Set("RippleNormal", debugOutput);
 
 		if (rippleRenderer.IsValid())
@@ -94,6 +104,12 @@ public class RippleController : Component
 			if (rippleRenderer.Materials.GetOverride(0) == null)
 			{
 				rippleRenderer.Materials.SetOverride(0, rippleMaterial);
+			}
+
+			if (rippleRenderer.SceneObject.IsValid())
+			{
+				rippleRenderer.SceneObject.Flags.IsOpaque = false;
+				rippleRenderer.SceneObject.Flags.IsTranslucent = true;
 			}
 		}
 

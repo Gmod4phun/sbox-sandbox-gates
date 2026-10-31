@@ -91,21 +91,21 @@ PS
 
         // float3 normal = g_tRippleNormal.Sample(g_sAniso, uvCoords, 0).xyz;
 
-        float2 ViewportUv = CalculateViewportUv(i.vPositionSs.xy);
-        float3 frame = g_tFrameBufferCopyTexture.Sample(g_sAniso, ViewportUv).rgb;
-
-        // o.vColor = float4(frame, 1);
-        // return o;
-
         float3 normal = DecodeNormal(g_tRippleNormal.Sample(g_sAniso, uv).rgb);
         float3 NormalTransformed = TransformNormal(normal, i.vNormalWs, i.vTangentUWs, i.vTangentVWs);
+
+        float2 ViewportUv = CalculateViewportUv(i.vPositionSs.xy);
+        // offset viewport UV for sampling the framebuffer copy texture
+        ViewportUv += normal.xy * 0.05;
+
+        float3 frame = g_tFrameBufferCopyTexture.Sample(g_sAniso, ViewportUv).rgb;
 
         Material mat = Material::Init();
 
         // Re-implements albedo tint from previous unlit shader
         mat.Albedo = frame * 0.5;
         mat.Normal = NormalTransformed;
-        mat.Roughness = 0;
+        mat.Roughness = 0.05;
         mat.Metalness = 0;
         mat.AmbientOcclusion = 0.2;
         mat.TintMask = 0;

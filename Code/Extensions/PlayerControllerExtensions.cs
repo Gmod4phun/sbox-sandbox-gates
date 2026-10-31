@@ -30,22 +30,22 @@ public static class PlayerControllerExtensions
 		worldInput.RightMouseAction = "use";
 	}
 
-	public static void CreateUndo(
-		this PlayerController player,
-		List<GameObject> objectsToUndo,
-		string undoName
-	)
-	{
-		if (player.Components.TryGet<Player>(out var playerComponent))
-		{
-			var undoEntry = playerComponent.Undo.Create();
+	// public static void CreateUndo(
+	// 	this PlayerController player,
+	// 	List<GameObject> objectsToUndo,
+	// 	string undoName
+	// )
+	// {
+	// 	if (player.Components.TryGet<Player>(out var playerComponent))
+	// 	{
+	// 		var undoEntry = playerComponent.Undo.Create();
 
-			foreach (var obj in objectsToUndo)
-			{
-				undoEntry.Add(obj);
-			}
+	// 		foreach (var obj in objectsToUndo)
+	// 		{
+	// 			undoEntry.Add(obj);
+	// 		}
 
-			undoEntry.Name = undoName;
-		}
-	}
+	// 		undoEntry.Name = undoName;
+	// 	}
+	// }
 }
