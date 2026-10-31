@@ -123,6 +123,9 @@ namespace Sandbox.Components.Stargate
 		[Sync]
 		public bool IsManualDialInProgress { get; set; } = false;
 
+		[Property, ClientEditable, Group("Debug")]
+		public bool DebugDrawOtherView { get; set; } = false;
+
 		// gate state accessors
 		public bool Idle
 		{

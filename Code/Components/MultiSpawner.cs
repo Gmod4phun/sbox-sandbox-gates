@@ -23,22 +23,9 @@ public class MultiSpawner : Component
 
 	private void FindOwnableConnection(MultiSpawnerSelection spawner)
 	{
-		// tries to find the Ownable component on the object get the connection
-		foreach (var c in GameObject.Components.GetAll())
+		if (GameObject.Components.TryGet<Ownable>(out var ownable))
 		{
-			if (c.GetType().Name == "Ownable")
-			{
-				var desc = TypeLibrary.GetType("Ownable");
-				if (desc == null)
-					return;
-
-				var method = desc.GetProperty("Owner");
-				if (method == null)
-					return;
-
-				var connection = method.GetValue(c) as Connection;
-				spawner.Connection = connection;
-			}
+			spawner.Connection = ownable.Owner;
 		}
 	}
 

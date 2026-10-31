@@ -30,32 +30,22 @@ public static class PlayerControllerExtensions
 		worldInput.RightMouseAction = "use";
 	}
 
-	public static void CreateUndo(
-		this PlayerController player,
-		List<GameObject> objectsToUndo,
-		string undoName
-	)
-	{
-		var playerType = TypeLibrary.GetType("Player");
-		var undoType = TypeLibrary.GetType("UndoSystem+PlayerStack");
-		var createMethod = undoType.GetMethod("Create");
-		var undoEntryType = TypeLibrary.GetType("UndoSystem+Entry");
-		var addObjectMethod = undoEntryType.GetMethod("Add");
+	// public static void CreateUndo(
+	// 	this PlayerController player,
+	// 	List<GameObject> objectsToUndo,
+	// 	string undoName
+	// )
+	// {
+	// 	if (player.Components.TryGet<Player>(out var playerComponent))
+	// 	{
+	// 		var undoEntry = playerComponent.Undo.Create();
 
-		foreach (var component in player.Components.GetAll())
-		{
-			if (component.GetType().Name == "Player")
-			{
-				var undo = playerType.GetProperty("Undo").GetValue(component);
-				var undoEntry = createMethod.Invoke(undo);
+	// 		foreach (var obj in objectsToUndo)
+	// 		{
+	// 			undoEntry.Add(obj);
+	// 		}
 
-				foreach (var obj in objectsToUndo)
-				{
-					addObjectMethod.Invoke(undoEntry, [obj]);
-				}
-
-				undoEntryType.SetValue(undoEntry, "Name", undoName);
-			}
-		}
-	}
+	// 		undoEntry.Name = undoName;
+	// 	}
+	// }
 }
