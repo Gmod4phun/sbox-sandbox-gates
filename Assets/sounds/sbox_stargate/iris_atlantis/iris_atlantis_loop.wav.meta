@@ -2,5 +2,6 @@
   "loop": true,
   "rate": 44100,
   "compress": false,
-  "bitrate": 256
+  "bitrate": 256,
+  "guid": "9ea8417a-ad34-40ed-94f6-f218c1b15d79"
 }
