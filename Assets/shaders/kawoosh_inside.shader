@@ -1,38 +1,30 @@
+// kawoosh_inside: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 //=========================================================================================================================
 // Optional
 //=========================================================================================================================
-HEADER
-{
-    Description = "Kawoosh Inside Shader";
-    Version = 3;
-}
+// HEADER: Description = "Kawoosh Inside Shader";
+// HEADER: Version = 3;
 
 //=========================================================================================================================
 // Optional
 //=========================================================================================================================
-FEATURES
-{
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
+Mode( Depth, S_MODE_DEPTH );
     #include "common/features.hlsl"
     Feature( F_GLASS_QUALITY, 0..1( 0 ="Default Glass ( Refractive, Tinted )", 1 = "Simple Glass ( Faster To Render )" ), "Glass");
     Feature( F_OVERLAY_LAYER, 0..1, "Glass");
-}
 
 //=========================================================================================================================
 // Optional
 //=========================================================================================================================
-MODES
-{
-    Forward();                                               // Indicates this shader will be used for main rendering
-    ToolsShadingComplexity("tools_shading_complexity.shader");
-    Depth( S_MODE_DEPTH );
-}
 
 //=========================================================================================================================
-COMMON
-{
     #include "common/shared.hlsl"
     #include "procedural.hlsl"
-}
 
 //=========================================================================================================================
 
@@ -56,8 +48,7 @@ struct PixelInput
 
 //=========================================================================================================================
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
 
     float flVoro_1 < Default(1.00); Range(0.0, 10.0); UiGroup( "Water,10/,10/1" );>;
@@ -66,11 +57,10 @@ VS
     float flVoro_2 < Default(1.00); Range(0.0, 10.0); UiGroup( "Water,10/,10/1" );>;
     FloatAttribute(flVoro_2, flVoro_2);
 
-
     //
     // Main
     //
-    PixelInput MainVs(VS_INPUT v)
+    [shader( "vertex" )] PixelInput MainVs(VS_INPUT v)
     {
         PixelInput i = ProcessVertex( v );
 		i.vPositionOs = v.vPositionOs.xyz;
@@ -90,12 +80,12 @@ VS
         // // Add your vertex manipulation functions here
         // return FinalizeVertex(o);
     }
-}
+
+#endif // VS
 
 //=========================================================================================================================
 
-PS
-{
+#if ( PROGRAM == VFX_PROGRAM_PS )
     // Combos ----------------------------------------------------------------------------------------------
     StaticCombo( S_CHEAP_GLASS, F_GLASS_QUALITY, Sys( ALL ) );
     StaticCombo( S_OVERLAY_LAYER, F_OVERLAY_LAYER, Sys( ALL ) );
@@ -158,7 +148,7 @@ PS
     //
     // Main
     //
-    float4 MainPs(PixelInput i)  : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i)  : SV_Target0
     {
         //
         // Multiview instancing
@@ -290,4 +280,6 @@ PS
 
         return ShadingModelStandard::Shade( i, m );
     }
-}
+
+#endif // PS
+

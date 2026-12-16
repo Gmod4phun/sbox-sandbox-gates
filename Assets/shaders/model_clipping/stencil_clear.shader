@@ -1,21 +1,12 @@
-HEADER
-{
-    Description = "Clears stencil bit 0 written by the stencil mask shader.";
-}
+// stencil_clear: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Clears stencil bit 0 written by the stencil mask shader.";
 
-FEATURES
-{
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth );
 #include "common/features.hlsl"
-}
 
-MODES
-{
-    Forward();
-    Depth();
-}
-
-COMMON
-{
 #ifndef S_ALPHA_TEST
 #define S_ALPHA_TEST 0
 #endif
@@ -27,7 +18,6 @@ COMMON
 
 #define S_UV2 1
 #define CUSTOM_MATERIAL_INPUTS
-}
 
 struct VertexInput
 {
@@ -40,20 +30,19 @@ struct PixelInput
     float3 vPositionOs : TEXCOORD14;
 };
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
 #include "common/vertex.hlsl"
 
-    PixelInput MainVs(VertexInput v)
+    [shader( "vertex" )] PixelInput MainVs(VertexInput v)
     {
         PixelInput i = ProcessVertex(v);
         i.vPositionOs = v.vPositionOs.xyz;
         return FinalizeVertex(i);
     }
-}
 
-PS
-{
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
 #define STENCIL_ALREADY_SET
 #define BLEND_MODE_ALREADY_SET
 #define DEPTH_STATE_ALREADY_SET
@@ -82,10 +71,12 @@ PS
     RenderState(StencilReadMask, 5);
     RenderState(StencilWriteMask, 5);
 
-    PixelOutput MainPs(PixelInput i)
+    [shader( "pixel" )] PixelOutput MainPs(PixelInput i)
     {
         PixelOutput o;
         o.vColor = float4(1, 0, 0, 1);
         return o;
     }
-}
+
+#endif // PS
+

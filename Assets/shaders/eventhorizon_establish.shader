@@ -1,29 +1,18 @@
+// eventhorizon_establish: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 
-HEADER
-{
-    Description = "";
-}
+// HEADER: Description = "";
 
-FEATURES
-{
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
 #include "common/features.hlsl"
-}
-
-MODES
-{
-    Forward();
-    Depth();
-    ToolsShadingComplexity("tools_shading_complexity.shader");
-}
-
-COMMON
-{
 
 #include "common/shared.hlsl"
 #include "procedural.hlsl"
 
 #define S_UV2 1
-}
 
 struct VertexInput
 {
@@ -46,11 +35,10 @@ struct PixelInput
 #endif
 };
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
 #include "common/vertex.hlsl"
 
-    PixelInput MainVs(VertexInput v)
+    [shader( "vertex" )] PixelInput MainVs(VertexInput v)
     {
 
         PixelInput i = ProcessVertex(v);
@@ -63,11 +51,10 @@ VS
         VS_DecodeObjectSpaceNormalAndTangent(v, i.vNormalOs, i.vTangentUOs_flTangentVSign);
         return FinalizeVertex(i);
     }
-}
 
-PS
-{
+#endif // VS
 
+#if ( PROGRAM == VFX_PROGRAM_PS )
 // #define CUSTOM_MATERIAL_INPUTS
 #include "common/pixel.hlsl"
     CreateInputTexture2D(TextureColor, Srgb, 8, "None", "_color", ",0/,0/0", DefaultFile("materials/dev/white_color.tga"));
@@ -76,7 +63,6 @@ PS
     OutputFormat(DXT1);
     SrgbRead(true);
     > ;
-
 
     RenderState(BlendEnable, true);
 
@@ -99,7 +85,7 @@ PS
         offset.y = floor(frameNumber / 8.0) * scale.y;
     }
 
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m = Material::Init(i);
 
@@ -135,4 +121,6 @@ PS
 
         return ShadingModelStandard::Shade(m);
     }
-}
+
+#endif // PS
+

@@ -1,21 +1,12 @@
-HEADER
-{
-    Description = "";
-}
+// ripple: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "";
 
-FEATURES
-{
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth );
 #include "common/features.hlsl"
-}
 
-MODES
-{
-    Forward();
-    Depth();
-}
-
-COMMON
-{
 #ifndef S_ALPHA_TEST
 #define S_ALPHA_TEST 0
 #endif
@@ -28,7 +19,6 @@ COMMON
 
 #define S_UV2 1
 #define CUSTOM_MATERIAL_INPUTS
-}
 
 struct VertexInput
 {
@@ -47,11 +37,10 @@ struct PixelInput
     float4 vColor : COLOR0;
 };
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
 #include "common/vertex.hlsl"
 
-    PixelInput MainVs(VertexInput v)
+    [shader( "vertex" )] PixelInput MainVs(VertexInput v)
     {
         PixelInput i = ProcessVertex(v);
         i.vPositionOs = v.vPositionOs.xyz;
@@ -61,10 +50,10 @@ VS
 
         return FinalizeVertex(i);
     }
-}
 
-PS
-{
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
 #define STENCIL_ALREADY_SET
 #define BLEND_MODE_ALREADY_SET
 #define DEPTH_STATE_ALREADY_SET
@@ -84,7 +73,7 @@ PS
     RenderState(CullMode, NONE);
     RenderState(BlendEnable, true);
 
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
 
         float2 uv = i.vTextureCoords.xy;
@@ -112,4 +101,6 @@ PS
 
         return ShadingModelStandard::Shade(i, mat);
     }
-}
+
+#endif // PS
+

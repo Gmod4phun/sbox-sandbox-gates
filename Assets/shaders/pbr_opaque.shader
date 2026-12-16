@@ -1,12 +1,12 @@
+// pbr_opaque: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 
-HEADER
-{
-    Description = "";
-}
+// HEADER: Description = "";
 
-FEATURES
-{
+#include "sbox/pass.slangh"
 
+Mode( Forward );
+Mode( Depth );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     Feature(F_ALPHA_TEST, 0..1, "Translucent");
     Feature(F_TRANSLUCENT, 0..1, "Translucent");
 
@@ -15,17 +15,7 @@ FEATURES
     Feature(F_TEX_COORD_MANIPULATION, 0..1, "Texture Coordinates");
 
 #include "common/features.hlsl"
-}
 
-MODES
-{
-    Forward();
-    Depth();
-    ToolsShadingComplexity("tools_shading_complexity.shader");
-}
-
-COMMON
-{
     // #ifndef S_ALPHA_TEST
     // #define S_ALPHA_TEST 0
     // #endif
@@ -37,7 +27,6 @@ COMMON
 #include "procedural.hlsl"
 
 #define S_UV2 1
-}
 
 struct VertexInput
 {
@@ -60,11 +49,10 @@ struct PixelInput
 #endif
 };
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
 #include "common/vertex.hlsl"
 
-    PixelInput MainVs(VertexInput v)
+    [shader( "vertex" )] PixelInput MainVs(VertexInput v)
     {
 
         PixelInput i = ProcessVertex(v);
@@ -77,11 +65,10 @@ VS
         VS_DecodeObjectSpaceNormalAndTangent(v, i.vNormalOs, i.vTangentUOs_flTangentVSign);
         return FinalizeVertex(i);
     }
-}
 
-PS
-{
+#endif // VS
 
+#if ( PROGRAM == VFX_PROGRAM_PS )
 // #define CUSTOM_MATERIAL_INPUTS
 #include "common/pixel.hlsl"
 
@@ -196,7 +183,7 @@ PS
         return emission;
     }
 
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m = Material::Init(i);
 
@@ -267,4 +254,6 @@ PS
 
         return ShadingModelStandard::Shade(m);
     }
-}
+
+#endif // PS
+

@@ -1,20 +1,13 @@
-HEADER
-{
-    Description = "Ripple Test Compute Shader";
-}
+// ripple_compute: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Ripple Test Compute Shader";
 
-MODES
-{
-    Default();
-}
+#include "sbox/pass.slangh"
 
-COMMON
-{
+Mode( Default );
+
 #include "common/shared.hlsl"
-}
 
-CS
-{
+#if ( PROGRAM == VFX_PROGRAM_CS )
     // RWTexture2D<float4> StateCur < Attribute("StateCur");
     // > ;
     // RWTexture2D<float4> StatePrev < Attribute("StatePrev");
@@ -59,7 +52,7 @@ CS
     }
 
     [numthreads(16, 16, 1)]
-    void MainCs(uint3 id: SV_DispatchThreadID)
+    [shader( "compute" )] void MainCs(uint3 id: SV_DispatchThreadID)
     {
         // current state
         float Hcur = State[id.xy].x;
@@ -99,4 +92,6 @@ CS
         // set the debug output to visualize the wave height
         DebugOutput[id.xy] = float4(normal, 1);
     }
-}
+
+#endif // CS
+
