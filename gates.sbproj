@@ -2,6 +2,7 @@
   "Title": "gates",
   "Type": "addon",
   "Org": "katka",
+  "OrgTitle": null,
   "Ident": "gates",
   "Schema": 1,
   "IncludeSourceFiles": false,
