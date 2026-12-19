@@ -2,7 +2,7 @@
 
 Layer0
 {
-	shader "shaders/complex.shader_c"
+	shader "shaders/standard.shader"
 
 	//---- PBR ----
 	F_SPECULAR 1

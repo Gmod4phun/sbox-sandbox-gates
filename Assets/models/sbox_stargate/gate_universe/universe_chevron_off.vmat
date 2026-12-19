@@ -1,6 +1,6 @@
 "Layer0"
 {
-	"shader"		"shaders/complex.shader_c"
+	"shader"		"shaders/standard.shader"
 	"F_SPECULAR"		"1"
 	"F_RENDER_BACKFACES"		"1"
 	"g_flAmbientOcclusionDirectDiffuse"		"0.000000"

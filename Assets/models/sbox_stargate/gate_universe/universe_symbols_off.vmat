@@ -1,6 +1,6 @@
 "Layer0"
 {
-	"shader"		"shaders/simple.shader_c"
+	"shader"		"shaders/standard.shader"
 	"F_RENDER_BACKFACES"		"1"
 	"g_flModelTintAmount"		"1.000000"
 	"g_vColorTint"		"[1.000000 1.000000 1.000000 0.000000]"
