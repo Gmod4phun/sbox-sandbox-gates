@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "51cec1d0-2983-4bd2-bb97-fbf8787263ac",
+    "Path": "prefabs/dhdpegasus.prefab"
+  },
+  "Title": "DHD (Pegasus)",
+  "Description": null,
+  "Category": "Stargate",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

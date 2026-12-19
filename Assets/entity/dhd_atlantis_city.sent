@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "4b312f62-0ced-4bec-9fd7-a8b3dbc4bbcf",
+    "Path": "prefabs/dhdatlantis.prefab"
+  },
+  "Title": "DHD (Atlantis City)",
+  "Description": null,
+  "Category": "Stargate",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

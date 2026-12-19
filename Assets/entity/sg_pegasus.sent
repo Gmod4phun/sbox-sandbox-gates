@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "084b62d2-e35b-4f79-90c9-a80dde440f41",
+    "Path": "prefabs/stargatepegasus.prefab"
+  },
+  "Title": "Stargate (Pegasus)",
+  "Description": null,
+  "Category": "Stargate",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

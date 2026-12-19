@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "6145bb08-f0c0-4d9f-a7a4-6d9f1290e650",
+    "Path": "prefabs/dhdmilkyway.prefab"
+  },
+  "Title": "DHD (Milky Way)",
+  "Description": null,
+  "Category": "Stargate",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "61924f92-7f92-4366-bbcf-d850f6c21595",
+    "Path": "prefabs/stargatemilkyway.prefab"
+  },
+  "Title": "Stargate (Milky Way)",
+  "Description": null,
+  "Category": "Stargate",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}
