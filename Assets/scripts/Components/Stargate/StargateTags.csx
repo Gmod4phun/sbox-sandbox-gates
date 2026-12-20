@@ -1,14 +1,14 @@
 public static class StargateTags
 {
-	public static string BeforeGate => "beforegate";
-	public static string BehindGate => "behindgate";
-	public static string InBufferFront => "gatebufferfront";
-	public static string InBufferBack => "gatebufferback";
-	public static string EventHorizon => "eventhorizon";
-	public static string ExittingFromEventHorizon => "exittingfromeh";
-	public static string FakeWorld => "fakeworld";
-	public static string Ringsring => "ringsring";
-	public static string Ringplatform => "ringplatform";
-	public static string EHTrigger => "ehtrigger";
-	public static string PowerNode => "powernode";
+    public static readonly string BeforeGate = "beforegate";
+    public static readonly string BehindGate = "behindgate";
+    public static readonly string InBufferFront = "gatebufferfront";
+    public static readonly string InBufferBack = "gatebufferback";
+    public static readonly string EventHorizon = "eventhorizon";
+    public static readonly string ExittingFromEventHorizon = "exittingfromeh";
+    public static readonly string FakeWorld = "fakeworld";
+    public static readonly string Ringsring = "ringsring";
+    public static readonly string Ringplatform = "ringplatform";
+    public static readonly string EHTrigger = "ehtrigger";
+    public static readonly string PowerNode = "powernode";
 }

@@ -1,10 +1,7 @@
-namespace Sandbox.Components.Stargate
+public class DhdMilkyWay : Dhd
 {
-	public partial class DhdMilkyWay : Dhd
-	{
-		public DhdMilkyWay()
-		{
-			Data = new("mw", "dhd.milkyway.press", "dhd.press_dial");
-		}
-	}
+    public DhdMilkyWay()
+    {
+        Data = new("mw", "dhd.milkyway.press", "dhd.press_dial");
+    }
 }

@@ -1,37 +1,33 @@
-﻿namespace Sandbox.Components.Stargate
+﻿public class StargateRingMovie : StargateRingMilkyWay
 {
-	public partial class StargateRingMovie : StargateRingMilkyWay
-	{
-		public StargateRingMovie()
-			: base()
-		{
-			StartSoundName = "stargate.movie.ring_roll";
-		}
+    public StargateRingMovie()
+    {
+        StartSoundName = "stargate.movie.ring_roll";
+    }
 
-		public override void StopStopSound() { }
+    public override void StopStopSound() { }
 
-		public override void PlayStopSound() { }
+    public override void PlayStopSound() { }
 
-		public override void StopStartSound()
-		{
-			StartSoundInstance?.Stop(1.2f);
-		}
+    public override void StopStartSound()
+    {
+        StartSoundInstance?.Stop(1.2f);
+    }
 
-		protected override void OnDestroy()
-		{
-			StartSoundInstance?.Stop();
+    protected override void OnDestroy()
+    {
+        StartSoundInstance?.Stop();
 
-			base.OnDestroy();
-		}
+        base.OnDestroy();
+    }
 
-		public override void OnStarting()
-		{
-			PlayStartSound();
-		}
+    public override void OnStarting()
+    {
+        PlayStartSound();
+    }
 
-		public override void OnStopping()
-		{
-			StopStartSound();
-		}
-	}
+    public override void OnStopping()
+    {
+        StopStartSound();
+    }
 }

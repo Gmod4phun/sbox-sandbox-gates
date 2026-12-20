@@ -4227,7 +4227,7 @@
             "VerticalAlign": "Center"
           },
           {
-            "__type": "Sandbox.Panels.DhdGateList.DhdGateList",
+            "__type": "Sandbox.Panels.DhdGateList",
             "__guid": "72378a5f-fb47-4982-aac0-4862d1b7e3b5",
             "__enabled": true,
             "Flags": 0,
