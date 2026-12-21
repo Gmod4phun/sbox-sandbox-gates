@@ -5,7 +5,7 @@ Layer0
 	shader "shaders/eventhorizon_establish.shader"
 
 	//---- Rendering ----
-	F_RENDER_BACKFACES 1
+	F_RENDER_BACKFACES 0
 
 	TextureColor "models/sbox_stargate/event_horizon/src/tex/event_horizon_anim.tga"
 	TextureTranslucency "models/sbox_stargate/event_horizon/src/tex/event_horizon_anim_trans.tga"
